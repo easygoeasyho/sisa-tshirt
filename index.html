@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>단체티 디자인 공모</title>
 <meta name="description" content="흰색 반소매 티셔츠의 앞면이나 뒷면에 이미지를 올려 단체복 디자인을 만들고 응모하는 사내 공모 앱. 응모작 제출, 1인 3표 투표, 실시간 득표 순위, 관리자 화면 탭이 있다. 상단에 공모 안내와 응모·투표 마감일이 크게 표시된다. 티셔츠 목업 편집기와 사내 투표 게시판을 합친 형태다.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Caveat:wght@700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5d636f,#a3a9b5);--line:light-dark(#e2e5ea,#2e323a);--stage:light-dark(#d8dbe1,#2a2e36);--soft:light-dark(#f2f3f6,#1d2026);--card:light-dark(#ffffff,#181a1f);--acc:#ff4f3a;--head:#15171c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#F5F4F0;--ink:#1F1D1A;--mute:#6A655A;--line:#ECE9E2;--stage:#E7E1D4;--soft:#F1EFEA;--card:#fff;--gold:#FFC83D;--gold-d:#8A5A00;--hl:#FFF1CC;--red:#E5484D}
 html{scrollbar-gutter:stable;overflow-y:scroll}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+mark{background:linear-gradient(transparent 55%,var(--gold) 55%);color:inherit;padding:0 2px}
 [hidden]{display:none!important}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -22,39 +23,49 @@ button,input,select{font:inherit;color:inherit}
 <body>
 
 <style>
-header{background:var(--head);color:#fff}
-header .in{padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
-@media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}}
-header .tag{margin:0 0 6px;color:#ff8a7a;font-size:14px;font-weight:700}
-header h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
-header .lead{margin:10px 0 0;color:#cfd3da;font-size:16px;max-width:62ch}
-.dues{display:flex;gap:10px;flex-wrap:wrap}
-.due{border-radius:16px;padding:12px 18px;text-align:center;min-width:150px;background:#2a2d35}
-.due.now{background:var(--acc)}
-.due span{display:block;font-size:13px;font-weight:700;opacity:.9}
-.due b{display:block;font-size:22px;line-height:1.25;font-weight:800}
-.due em{display:inline-block;margin-top:6px;font-style:normal;font-weight:800;font-size:13px;background:#fff;color:var(--head);border-radius:999px;padding:1px 10px}
-.due.now em{color:var(--acc)}
+.hero{position:relative;height:clamp(230px,30vw,380px);background:#a9d8f2 url(hero.webp) center 22%/cover no-repeat;overflow:hidden}
+@media(max-width:760px){.hero{background-position:center bottom}}
+.sky{position:absolute;left:0;right:0;top:clamp(14px,2.4vw,28px);text-align:center}
+.sisa{margin:0;font-size:clamp(40px,5vw,58px);font-weight:900;letter-spacing:6px;line-height:1;color:var(--ink);text-shadow:3px 3px 0 var(--gold),-2px -2px 0 #FFF8E7,2px -2px 0 #FFF8E7,-2px 2px 0 #FFF8E7}
+.anniv{margin:6px 0 0;font-family:Caveat,cursive;font-size:clamp(20px,2.2vw,24px);color:var(--ink);text-shadow:2px 0 0 #FFF8E7,-2px 0 0 #FFF8E7,0 2px 0 #FFF8E7,0 -2px 0 #FFF8E7}
+.slg{margin:4px 0 0;font-family:Caveat,cursive;font-size:clamp(22px,2.6vw,30px);font-weight:700;transform:rotate(-3deg);color:var(--ink);text-shadow:2px 0 0 #FFF8E7,-2px 0 0 #FFF8E7,0 2px 0 #FFF8E7,0 -2px 0 #FFF8E7}
+.slg b{color:#E89B00}.slg i{font-style:normal;font-size:.6em;color:#E89B00;margin:0 6px;vertical-align:.3em}
+.tk{position:relative;margin-top:-46px;z-index:2;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(60,40,10,.16);display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden}
+.tk-h{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;background:#1E1E1C;color:#FFD84D;font-size:11px;font-weight:800;letter-spacing:2px;padding:8px 20px}
+.tk-b{padding:16px 22px 20px}
+.tk h1{margin:0;font-size:clamp(26px,3.6vw,36px);line-height:1.15;font-weight:900;letter-spacing:-.5px}
+.tk .lead{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:64ch;word-break:keep-all}
+.dues{display:flex;gap:0;border-left:2px dashed #E1DBCE;padding:16px 18px;align-items:stretch}
+.due{border-radius:16px;padding:12px 16px;text-align:center;min-width:132px}
+.due.now{background:var(--hl)}
+.due span{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:#A8A397}
+.due b{display:block;font-size:22px;line-height:1.3;font-weight:900}
+.due em{display:inline-block;margin-top:6px;font-style:normal;font-weight:800;font-size:12px;background:var(--soft);color:var(--mute);border-radius:999px;padding:2px 10px}
+.due.now em{background:var(--ink);color:var(--gold)}
+@media(max-width:760px){.tk{grid-template-columns:minmax(0,1fr)}.dues{border-left:0;border-top:2px dashed #E1DBCE;padding:12px}.due{flex:1;min-width:0}}
 </style>
-<header><div class="wrap in">
-  <div>
-    <p class="tag">회사 50주년 · 도쿠시마 &amp; 고베 워크샵 기념</p>
-    <h1>단체티 디자인 공모</h1>
-    <p class="lead">50주년과 도쿠시마·고베 워크샵을 기념해 단체티를 맞추려고 해요. 티셔츠에 들어갈 디자인을 전 직원에게 공모합니다. AI를 활용해도 좋고, 각자의 방식으로 만든 디자인도 좋아요. 자유롭게 디자인해서 제출해 주세요!</p>
-  </div>
-  <div class="dues">
-    <div class="due" id="dueS"><span>응모 마감</span><b>1월 22일 (금)</b><em id="ddS"></em></div>
-    <div class="due" id="dueV"><span>투표 마감</span><b>1월 29일 (금)</b><em id="ddV"></em></div>
-  </div>
-</div></header>
+<header>
+  <div class="hero" role="img" aria-label="도쿠시마 해협 다리와 바다 풍경 일러스트"><div class="sky"><p class="sisa">SISA</p><p class="anniv">50th anniversary</p><p class="slg"><i>✦</i>Fifty of <b>Gold</b>, Fifty More <b>Bold</b><i>✦</i></p></div></div>
+  <div class="wrap"><div class="tk">
+    <div class="tk-h"><span>DESIGN CONTEST</span><span>SISA AIR · 50TH</span></div>
+    <div class="tk-b">
+      <h1>단체티 디자인 <mark>공모</mark></h1>
+      <p class="lead">50주년과 도쿠시마·고베 워크샵을 기념해 단체티를 맞추려고 해요. 티셔츠에 들어갈 디자인을 전 직원에게 공모합니다. AI를 활용해도 좋고, 각자의 방식으로 만든 디자인도 좋아요. 자유롭게 디자인해서 제출해 주세요!</p>
+    </div>
+    <div class="dues">
+      <div class="due" id="dueS"><span>응모 마감</span><b>1.22 (금)</b><em id="ddS"></em></div>
+      <div class="due" id="dueV"><span>투표 마감</span><b>1.29 (금)</b><em id="ddV"></em></div>
+    </div>
+  </div></div>
+</header>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:rgba(245,244,240,.94);backdrop-filter:blur(6px);margin-top:14px}
 nav .in{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;align-items:center}
 nav a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;color:var(--mute);font-weight:700;text-decoration:none}
 nav a:hover{color:var(--ink)}
-nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
-nav small{font-size:12px;font-weight:800;background:var(--acc);color:#fff;border-radius:999px;padding:0 7px;line-height:18px}
+nav a[aria-current=page]{background:var(--ink);color:#fff}
+nav small{font-size:12px;font-weight:800;background:var(--gold);color:var(--ink);border-radius:999px;padding:0 7px;line-height:18px}
 #phase{margin-left:auto;flex:none;font-size:13px;color:var(--mute);padding-left:12px}
 </style>
 <nav><div class="wrap in">
@@ -70,37 +81,37 @@ nav small{font-size:12px;font-weight:800;background:var(--acc);color:#fff;border
 #make{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:820px){#make{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 12px}}
 .stage{background:var(--stage);border-radius:20px;padding:16px;position:relative}
-.tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:999px;width:max-content;margin:0 auto;border:1px solid var(--line)}
+.tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:999px;width:max-content;margin:0 auto}
 .tabs button{min-height:40px;padding:0 22px;border:0;border-radius:999px;background:none;font-weight:700;cursor:pointer;color:var(--mute)}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
 .note{text-align:center;color:var(--mute);font-size:13px;margin:6px 0 10px}
 #cv{display:block;width:100%;max-width:640px;margin:0 auto;aspect-ratio:596/568;touch-action:none;border-radius:12px}
-.stage.over{outline:3px dashed var(--acc);outline-offset:-8px}
+.stage.over{outline:3px dashed var(--gold-d);outline-offset:-8px}
 .hint{text-align:center;color:var(--mute);font-size:13px;margin:8px 0 0}
 .panel{display:grid;gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card{background:var(--card);border-radius:18px;padding:18px}
 .card h2{margin:0 0 12px;font-size:17px;font-weight:800}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
-.btn:hover{border-color:var(--ink)}
-.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.big{width:100%;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800;font-size:17px;min-height:52px}
-.btn.big:hover{background:#e23d29}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;border:0;background:#EAE7E0;color:var(--ink);font-weight:700;cursor:pointer}
+.btn:hover{background:#E1DDD3}.btn:active{transform:scale(.98)}
+.btn.main{background:var(--ink);color:#fff}.btn.main:hover{background:#38352f}
+.btn.big{width:100%;background:var(--ink);color:#fff;font-weight:800;font-size:17px;min-height:52px}
+.btn.big:hover{background:#38352f}
 .btn.wide{width:100%;margin-top:8px}
-.btn.warn{color:var(--acc);border-color:var(--acc)}
+.btn.warn{background:#FFE1E1;color:var(--red)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .fname{font-size:13px;color:var(--mute);margin:8px 0 0;overflow-wrap:anywhere}
 .sl{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.5em;align-items:center;gap:10px;min-height:40px}
 .sl label{font-size:14px;font-weight:600}
 .sl output{font-size:13px;color:var(--mute);text-align:end;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
 .chk{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px;cursor:pointer}
-.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.chk input{width:20px;height:20px;accent-color:var(--ink)}
 .chk small{color:var(--mute)}
 .fld{display:grid;gap:4px;margin-bottom:10px}
 .fld span{font-size:13px;font-weight:600;color:var(--mute)}
-.fld input,.fld select{min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
-.fld input.bad,.fld select.bad{border-color:var(--acc)}
+.fld input,.fld select{min-height:46px;font-size:16px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:#FAF9F6}
+.fld input.bad,.fld select.bad{border-color:var(--red);box-shadow:0 0 0 2px #FFE1E1}
 .preview{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:4px 0 12px;overflow-wrap:anywhere}
 .preview span{display:block;font-size:12px;color:var(--mute);font-weight:600}
 .off-ctl{opacity:.45;pointer-events:none}
@@ -163,30 +174,30 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 
 <style>
 .vhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
-.vhead h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;font-weight:800}
+.vhead h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.2;font-weight:900;letter-spacing:-.5px}
 .vhead p{margin:4px 0 0;color:var(--mute)}
-.vhead p.rule{color:var(--acc);font-weight:800;font-size:17px;margin-top:6px}
+.vhead p.rule{color:var(--red);font-weight:800;font-size:17px;margin-top:6px}
 .left{display:flex;gap:6px;align-items:center;font-weight:800}
-.left i{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc);display:inline-block}
-.left i.on{background:var(--acc)}
+.left i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);display:inline-block;background:#fff}
+.left i.on{background:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.ent{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.ent.picked{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.ent{background:var(--card);border:2px solid transparent;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ent.picked{border-color:var(--ink);box-shadow:4px 4px 0 var(--gold)}
 .ent img{display:block;width:100%;aspect-ratio:596/568;object-fit:cover;background:var(--stage);cursor:zoom-in}
 .ent .b{padding:12px 14px 14px;display:grid;gap:8px;flex:1}
 .ent h3{margin:0;font-size:16px;font-weight:800;overflow-wrap:anywhere}
 .ent .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
 .ent .meta b{color:var(--ink)}
-.tagm{font-size:12px;font-weight:800;color:var(--acc)}
-.vbtn{min-height:44px;border-radius:12px;border:2px solid var(--acc);background:none;color:var(--acc);font-weight:800;cursor:pointer}
-.vbtn.on{background:var(--acc);color:#fff}
+.tagm{justify-self:start;font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:1px 8px}
+.vbtn{min-height:46px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-weight:800;cursor:pointer}
+.vbtn.on{background:var(--gold);color:var(--ink)}
 .vbtn:disabled{opacity:.4;cursor:not-allowed}
-.empty{background:var(--soft);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute)}
+.empty{background:var(--card);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute)}
 .empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
 </style>
 <section id="vote" class="wrap view" data-view="vote" hidden>
   <div class="vhead">
-    <div><h2>마음에 드는 디자인에 투표해 주세요</h2><p class="rule">투표는 1인당 3표까지만 할 수 있어요.</p><p>서로 다른 작품에 1표씩 · 내 작품에도 투표할 수 있어요 · 마감 전까지 바꿀 수 있어요</p></div>
+    <div><h2>마음에 드는 디자인에 <mark>투표</mark>해 주세요</h2><p class="rule">투표는 1인당 3표까지만 할 수 있어요.</p><p>서로 다른 작품에 1표씩 · 내 작품에도 투표할 수 있어요 · 마감 전까지 바꿀 수 있어요</p></div>
     <div class="left" id="left"></div>
   </div>
   <div id="vMsg"></div>
@@ -195,22 +206,22 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 
 <style>
 .rk{display:grid;gap:10px;max-width:860px}
-.rr{display:grid;grid-template-columns:3em 72px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.rr{display:grid;grid-template-columns:3em 72px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:10px 14px}
 .rr .n{font-size:26px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
-.rr.top .n{color:var(--acc)}
+.rr.top .n{color:var(--gold-d)}
 .rr img{width:72px;height:69px;object-fit:cover;border-radius:10px;background:var(--stage)}
 .rr h3{margin:0 0 6px;font-size:16px;font-weight:800;overflow-wrap:anywhere}
 .bar{display:flex;align-items:center;gap:10px}
 .bar div{flex:1;height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
-.bar div i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .4s}
+.bar div i{display:block;height:100%;background:var(--gold);border-radius:999px;transition:width .4s}
 .bar b{font-size:15px;min-width:3.2em;text-align:end;font-variant-numeric:tabular-nums}
 .stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.stat div{background:var(--soft);border-radius:14px;padding:10px 16px}
+.stat div{background:var(--card);border-radius:14px;padding:10px 16px}
 .stat span{display:block;font-size:13px;color:var(--mute)}
 .stat b{font-size:24px;font-weight:800}
 </style>
 <section id="rank" class="wrap view" data-view="rank" hidden>
-  <div class="vhead"><div><h2>실시간 순위</h2><p>투표가 들어오면 바로 바뀌어요.</p></div></div>
+  <div class="vhead"><div><h2>실시간 <mark>순위</mark></h2><p>투표가 들어오면 바로 바뀌어요.</p></div></div>
   <div class="stat"><div><span>응모작</span><b id="sE">0</b></div><div><span>투표 참여</span><b id="sV">0명</b></div></div>
   <div id="rMsg"></div>
   <div class="rk" id="rList"></div>
@@ -250,7 +261,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 </main>
 
 <style>
-footer{background:var(--soft)}
+footer{background:#EAE7E0;margin-top:20px}
 footer .in{padding-top:22px;padding-bottom:30px;color:var(--mute);font-size:14px}
 .lnk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;padding:6px;min-height:32px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center;z-index:20}
@@ -319,7 +330,7 @@ function render(){
   if(D.img&&sel){
     const h=D.w/D.ar;
     ctx.save();ctx.translate(D.cx,D.cy);ctx.rotate(D.rot*Math.PI/180);
-    ctx.strokeStyle='#ff4f3a';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.strokeRect(-D.w/2,-h/2,D.w,h);ctx.setLineDash([]);
+    ctx.strokeStyle='#1F1D1A';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.strokeRect(-D.w/2,-h/2,D.w,h);ctx.setLineDash([]);
     ctx.fillStyle='#fff';ctx.lineWidth=2;
     for(const [x,y] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ctx.beginPath();ctx.rect(x*D.w/2-6,y*h/2-6,12,12);ctx.fill();ctx.stroke()}
     ctx.restore();
@@ -426,17 +437,17 @@ function exportCanvas(){
   const c=document.createElement('canvas');
   c.width=sw+pad*2;c.height=pad+head+sh+lab+pad/2;
   const x=c.getContext('2d');
-  x.fillStyle='#dcdfe5';x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#E7E1D4';x.fillRect(0,0,c.width,c.height);
   x.textAlign='center';
-  x.fillStyle='#15171c';x.font='800 64px Pretendard, sans-serif';x.fillText(ttl,c.width/2,pad+64);
-  x.fillStyle='#5d636f';x.font='500 40px Pretendard, sans-serif';x.fillText(dept+' · '+who,c.width/2,pad+130);
+  x.fillStyle='#1F1D1A';x.font='800 64px "Noto Sans KR", sans-serif';x.fillText(ttl,c.width/2,pad+64);
+  x.fillStyle='#6A655A';x.font='500 40px "Noto Sans KR", sans-serif';x.fillText(dept+' · '+who,c.width/2,pad+130);
   x.save();x.translate(pad,pad+head);x.scale(sc,sc);drawShirt(x,side,sc);x.restore();
-  x.fillStyle='#15171c';x.font='700 40px Pretendard, sans-serif';x.fillText(NAME[side]+' 프린트',pad+sw/2,pad+head+sh+50);
+  x.fillStyle='#1F1D1A';x.font='700 40px "Noto Sans KR", sans-serif';x.fillText(NAME[side]+' 프린트',pad+sw/2,pad+head+sh+50);
   return c;
 }
 function entryImage(){
   const sc=1.2,c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);
-  const x=c.getContext('2d');x.fillStyle='#dcdfe5';x.fillRect(0,0,c.width,c.height);
+  const x=c.getContext('2d');x.fillStyle='#E7E1D4';x.fillRect(0,0,c.width,c.height);
   x.save();x.scale(sc,sc);drawShirt(x,side,sc);x.restore();
   for(const q of [.86,.76,.64,.5]){const u=c.toDataURL('image/jpeg',q);if(u.length<220000)return u}
   return c.toDataURL('image/jpeg',.4);
