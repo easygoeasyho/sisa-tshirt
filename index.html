@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>단체티 디자인 공모</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="단체티 디자인 공모 · SISA 50th">
+<meta property="og:description" content="50주년 & 도쿠시마·고베 워크샵 기념 단체티 디자인을 공모해요. 응모 1/22(금)까지 · 투표 1/23~1/29">
+<meta property="og:image" content="https://easygoeasyho.github.io/sisa-tshirt/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://easygoeasyho.github.io/sisa-tshirt/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="흰색 반소매 티셔츠의 앞면이나 뒷면에 이미지를 올려 단체복 디자인을 만들고 응모하는 사내 공모 앱. 응모작 제출, 1인 3표 투표, 실시간 득표 순위, 관리자 화면 탭이 있다. 상단에 공모 안내와 응모·투표 마감일이 크게 표시된다. 티셔츠 목업 편집기와 사내 투표 게시판을 합친 형태다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Caveat:wght@700&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Gowun+Dodum&family=Gowun+Batang:wght@700&family=Nanum+Myeongjo:wght@800&family=Song+Myung&family=Yeon+Sung&family=Gugi&family=Dongle:wght@700&family=Gaegu:wght@700&family=Nanum+Pen+Script&family=Hi+Melody&family=Bebas+Neue&family=Anton&family=Montserrat:wght@900&family=Bungee&family=Righteous&family=Playfair+Display:wght@900&family=Abril+Fatface&family=Pacifico&family=Lobster&family=Permanent+Marker&display=swap">
@@ -45,6 +53,7 @@ mark{color:inherit;padding:0 .14em;margin:0 .04em;border-radius:0;background:lin
 .tk-h{font-size:9px;letter-spacing:1.5px;padding:5px 14px}.tk-b{padding:10px 14px 10px}.tk h1{font-size:21px}.tk .lead{font-size:12.5px;line-height:1.5;margin-top:5px}
 .due span{font-size:9.5px;letter-spacing:.5px;width:100%}.due b{font-size:15px;line-height:1.2}.due em{margin-top:0;font-size:10.5px;padding:1px 7px}}
 </style>
+<div class="inapp" id="inapp" hidden>메신저 안의 브라우저로 열렸어요. 오른쪽 위 메뉴에서 ‘다른 브라우저로 열기’를 눌러 크롬·사파리 같은 평소 쓰는 브라우저로 열어 주세요.</div>
 <header>
   <div class="wrap"><div class="tk">
     <div class="tk-h"><span>DESIGN CONTEST</span><span>SISA AIR · 50TH</span></div>
@@ -148,6 +157,9 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 .preview span{font-size:13px;color:var(--mute);font-weight:700}
 .off-ctl{opacity:.45;pointer-events:none}
 .small{font-size:13px;color:var(--mute);margin:8px 0 0}
+.sameb{background:#FFF1CC;color:#6A5520;font-size:13px;font-weight:700;border-radius:10px;padding:8px 12px;margin:10px 0 0;line-height:1.45}
+#vSame{margin:0 0 14px}
+.inapp{background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:10px 16px;text-align:center;line-height:1.45}
 .mine{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:10px;margin-bottom:12px}
 .mine img{width:72px;height:69px;object-fit:cover;border-radius:8px;background:var(--stage);flex:none}
 .mine b{display:block}
@@ -208,6 +220,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
     <button class="btn big" id="subBtn">응모작 제출하기</button>
     <button class="btn wide" id="saveBtn">내 컴퓨터에 이미지로 저장</button>
     <button class="btn wide warn" id="cancelBtn" hidden>제출 취소</button>
+    <p class="sameb">※ 응모와 투표는 항상 같은 기기·같은 브라우저로 해 주세요. 다른 브라우저로 열면 다른 사람으로 인식돼요.</p>
     <p class="small" id="subNote">1인 1작품이에요. 다시 제출하면 기존 응모작이 바뀌어요. 투표 화면에는 이름 없이 디자인 제목만 보여요. 제출한 휴대폰·브라우저에서만 수정하거나 취소할 수 있어요.</p>
   </div>
 </div>
@@ -229,7 +242,9 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 .ent.picked .iw{background:#FFE9A8}
 .ent img{display:block;width:100%;aspect-ratio:596/568;object-fit:cover;cursor:zoom-in;background:transparent}
 .sdb{position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:9px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 1px 4px rgba(60,40,10,.12)}
-.rkb{position:absolute;right:8px;top:8px;background:var(--ink);color:var(--gold);font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+.rkb{position:absolute;right:8px;top:8px;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:900;border-radius:999px;padding:4px 11px 4px 6px;box-shadow:0 2px 6px rgba(60,40,10,.18)}
+.rkb::before{content:'';width:16px;height:16px;border-radius:50%;background:currentColor;box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.rkb.m1{background:#FFC83D;color:#7A4E00}.rkb.m2{background:#E3E6EA;color:#4E5560}.rkb.m3{background:#F2C29B;color:#7A3F12}
 .hb{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(60,40,10,.18);transition:background .2s,transform .15s}
 .hb svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 .ent.picked .hb{background:var(--red)}.ent.picked .hb svg{fill:#fff;stroke:#fff}
@@ -250,6 +265,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
     <div><h2 id="vT">마음에 드는 디자인에 <mark>투표</mark>해 주세요</h2><p class="rule" id="vR">투표는 1인당 3표까지만 할 수 있어요. <span class="tk3" id="left" hidden></span></p><p id="vS">하트를 눌러 투표해요 · 서로 다른 작품에 1표씩 · 마감 전까지 바꿀 수 있어요</p></div>
     <div class="flt" role="group" aria-label="정렬"><button data-o="new" aria-pressed="true">최신순</button><button data-o="pop" aria-pressed="false">인기순</button></div>
   </div>
+  <p class="sameb" id="vSame">※ 응모와 투표는 항상 같은 기기·같은 브라우저로 해 주세요. 다른 브라우저로 열면 다른 사람으로 인식돼요.</p>
   <div id="vMsg"></div>
   <div class="grid" id="vGrid"></div>
 </section>
@@ -743,7 +759,7 @@ function voteUI(){
     im.alt=(e.title||'응모작')+' 디자인';
     el.querySelector('h3').textContent=e.title||'(제목 없음)';
     const sd=el.querySelector('.sdb');sd.textContent=e.side==='back'?'뒤':'앞';sd.title=(e.side==='back'?'뒷면':'앞면')+' 프린트';
-    const rb=el.querySelector('.rkb');rb.hidden=!(vOrder==='pop'&&cnt>0);rb.textContent=rk+'위';
+    const rb=el.querySelector('.rkb');rb.hidden=!(vOrder==='pop'&&cnt>0&&rk<=3);rb.textContent=rk+'위';rb.className='rkb m'+rk;
     el.querySelector('.ct').textContent=cnt;
     el.querySelector('.tagm').hidden=id!==uid;
     const on=mp.includes(id),b=el.querySelector('.hb');
@@ -760,7 +776,7 @@ async function toggle(id){
   if(p.includes(id))p=p.filter(x=>x!==id);
   else{if(p.length>=MAX_VOTES){toast('3표를 모두 썼어요. 다른 작품의 투표를 취소하면 다시 고를 수 있어요');return}p=[...p,id]}
   vBusy=true;
-  try{await db.doc('votes/'+uid).set({picks:p,at:Date.now()})}catch(e){werr(e)}
+  try{await db.doc('tally/votes').set({[uid]:p},{merge:true})}catch(e){werr(e)}
   vBusy=false;
 }
 
@@ -864,6 +880,7 @@ $('pinF').addEventListener('submit',async e=>{
   if(!window.firebase){loaded=true;refresh();route();toast('서버에 연결하지 못했어요. 새로고침해 주세요');return}
   try{
     firebase.initializeApp(FB);db=firebase.firestore();
+    try{await db.enablePersistence({synchronizeTabs:true})}catch(e){}
     const cred=await firebase.auth().signInAnonymously();uid=cred.user.uid;
   }catch(e){loaded=true;refresh();route();toast('서버에 연결하지 못했어요. 새로고침해 주세요');return}
   live=true;refresh();route();
@@ -871,12 +888,13 @@ $('pinF').addEventListener('submit',async e=>{
   route();
   const timer=setTimeout(()=>{if(!loaded)toast('데이터를 아직 불러오지 못했어요. 연결을 확인해 주세요')},10000);
   db.collection('entries').onSnapshot(s=>{entries=new Map(s.docs.map(x=>[x.id,x.data()]));if(!s.metadata.fromCache){loaded=true;clearTimeout(timer)}refresh()},()=>{loaded=true;refresh()});
-  db.collection('votes').onSnapshot(s=>{votes=new Map(s.docs.map(x=>[x.id,x.data()]));refresh()},()=>{});
+  db.doc('tally/votes').onSnapshot(s=>{const d=s.exists?s.data():{};votes=new Map(Object.entries(d||{}).filter(([k,v])=>Array.isArray(v)).map(([k,v])=>[k,{picks:v}]));refresh()},()=>{});
   db.doc('config/main').onSnapshot(s=>{const m=s.exists?s.data().mode:'auto';mode=['auto','submit','vote','closed'].includes(m)?m:'auto';refresh()},()=>{});
   setInterval(refresh,60000);
 })();
 
 SHIRT.front.onload=SHIRT.back.onload=render;SHIRT.front.src='front.webp';SHIRT.back.src='back.webp';
+if(/KAKAOTALK|NAVER\(inapp|WorksMobile|Line\/|FBAN|FBAV|Instagram|everytimeApp|DaumApps/i.test(navigator.userAgent))$('inapp').hidden=false;
 updName();sync();refresh();route();
 function fitNote(){let f=13;const ns=[$('note'),$('note2')];const set=v=>ns.forEach(n=>n.style.fontSize=v+'px');set(f);while(ns.some(n=>n.scrollWidth>n.clientWidth)&&f>9){f-=.5;set(f)}}
 window.addEventListener('resize',fitNote);fitNote();if(document.fonts)document.fonts.ready.then(fitNote);
