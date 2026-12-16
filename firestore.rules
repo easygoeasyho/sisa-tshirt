@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // 관리자: 앱에서 PIN을 맞게 입력한 사람만 등록됨 (PIN은 아래 숫자를 바꾸면 변경)
+    match /admins/{uid} {
+      allow read: if me(uid);
+      allow create, update: if me(uid) && request.resource.data.pin == '524247';
+      allow delete: if isAdmin();
+    }
+
+    // 응모작 (투표 화면에 공개되는 정보: 제목, 앞/뒷면, 이미지)
+    match /entries/{uid} {
+      allow read: if signedIn();
+      allow create, update: if me(uid)
+        && request.resource.data.title is string && request.resource.data.title.size() <= 40
+        && request.resource.data.img is string && request.resource.data.img.size() < 400000;
+      allow delete: if me(uid) || isAdmin();
+    }
+
+    // 응모자 부서·이름 (본인과 관리자만 볼 수 있음)
+    match /info/{uid} {
+      allow read: if me(uid) || isAdmin();
+      allow create, update: if me(uid);
+      allow delete: if me(uid) || isAdmin();
+    }
+
+    // 투표 (1인 최대 3표)
+    match /votes/{uid} {
+      allow read: if signedIn();
+      allow create, update: if me(uid)
+        && request.resource.data.picks is list && request.resource.data.picks.size() <= 3;
+      allow delete: if isAdmin();
+    }
+
+    // 진행 단계 설정 (관리자만 변경)
+    match /config/{doc} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

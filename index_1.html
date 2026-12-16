@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단체티 디자인 공모</title>
+<meta name="description" content="흰색 반소매 티셔츠의 앞면이나 뒷면에 이미지를 올려 단체복 디자인을 만들고 응모하는 사내 공모 앱. 응모작 제출, 1인 3표 투표, 실시간 득표 순위, 관리자 화면 탭이 있다. 상단에 공모 안내와 응모·투표 마감일이 크게 표시된다. 티셔츠 목업 편집기와 사내 투표 게시판을 합친 형태다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5d636f,#a3a9b5);--line:light-dark(#e2e5ea,#2e323a);--stage:light-dark(#d8dbe1,#2a2e36);--soft:light-dark(#f2f3f6,#1d2026);--card:light-dark(#ffffff,#181a1f);--acc:#ff4f3a;--head:#15171c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--head);color:#fff}
+header .in{padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
+@media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}}
+header .tag{margin:0 0 6px;color:#ff8a7a;font-size:14px;font-weight:700}
+header h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+header .lead{margin:10px 0 0;color:#cfd3da;font-size:16px;max-width:62ch}
+.dues{display:flex;gap:10px;flex-wrap:wrap}
+.due{border-radius:16px;padding:12px 18px;text-align:center;min-width:150px;background:#2a2d35}
+.due.now{background:var(--acc)}
+.due span{display:block;font-size:13px;font-weight:700;opacity:.9}
+.due b{display:block;font-size:22px;line-height:1.25;font-weight:800}
+.due em{display:inline-block;margin-top:6px;font-style:normal;font-weight:800;font-size:13px;background:#fff;color:var(--head);border-radius:999px;padding:1px 10px}
+.due.now em{color:var(--acc)}
+</style>
+<header><div class="wrap in">
+  <div>
+    <p class="tag">회사 50주년 · 도쿠시마 &amp; 고베 워크샵 기념</p>
+    <h1>단체티 디자인 공모</h1>
+    <p class="lead">50주년과 도쿠시마·고베 워크샵을 기념해 단체티를 맞추려고 해요. 티셔츠에 들어갈 디자인을 전 직원에게 공모합니다. AI를 활용해도 좋고, 각자의 방식으로 만든 디자인도 좋아요. 자유롭게 디자인해서 제출해 주세요!</p>
+  </div>
+  <div class="dues">
+    <div class="due" id="dueS"><span>응모 마감</span><b>1월 22일 (금)</b><em id="ddS"></em></div>
+    <div class="due" id="dueV"><span>투표 마감</span><b>1월 29일 (금)</b><em id="ddV"></em></div>
+  </div>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;align-items:center}
+nav a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;color:var(--mute);font-weight:700;text-decoration:none}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav small{font-size:12px;font-weight:800;background:var(--acc);color:#fff;border-radius:999px;padding:0 7px;line-height:18px}
+#phase{margin-left:auto;flex:none;font-size:13px;color:var(--mute);padding-left:12px}
+</style>
+<nav><div class="wrap in">
+  <a href="#make" data-v="make">디자인 만들기</a>
+  <a href="#vote" data-v="vote">투표하기 <small id="nCount" hidden></small></a>
+  <a href="#rank" data-v="rank">실시간 순위</a>
+  <a href="#admin" data-v="admin" id="navAdmin" hidden>관리자</a>
+  <span id="phase"></span>
+</div></nav>
+
+<style>
+.view{padding-top:20px;padding-bottom:28px}
+#make{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){#make{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 12px}}
+.stage{background:var(--stage);border-radius:20px;padding:16px;position:relative}
+.tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:999px;width:max-content;margin:0 auto;border:1px solid var(--line)}
+.tabs button{min-height:40px;padding:0 22px;border:0;border-radius:999px;background:none;font-weight:700;cursor:pointer;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{text-align:center;color:var(--mute);font-size:13px;margin:6px 0 10px}
+#cv{display:block;width:100%;max-width:640px;margin:0 auto;aspect-ratio:596/568;touch-action:none;border-radius:12px}
+.stage.over{outline:3px dashed var(--acc);outline-offset:-8px}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:8px 0 0}
+.panel{display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h2{margin:0 0 12px;font-size:17px;font-weight:800}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.big{width:100%;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800;font-size:17px;min-height:52px}
+.btn.big:hover{background:#e23d29}
+.btn.wide{width:100%;margin-top:8px}
+.btn.warn{color:var(--acc);border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.fname{font-size:13px;color:var(--mute);margin:8px 0 0;overflow-wrap:anywhere}
+.sl{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.5em;align-items:center;gap:10px;min-height:40px}
+.sl label{font-size:14px;font-weight:600}
+.sl output{font-size:13px;color:var(--mute);text-align:end;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.chk{display:flex;align-items:center;gap:10px;min-height:40px;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.chk small{color:var(--mute)}
+.fld{display:grid;gap:4px;margin-bottom:10px}
+.fld span{font-size:13px;font-weight:600;color:var(--mute)}
+.fld input,.fld select{min-height:44px;font-size:16px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.fld input.bad,.fld select.bad{border-color:var(--acc)}
+.preview{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:4px 0 12px;overflow-wrap:anywhere}
+.preview span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.off-ctl{opacity:.45;pointer-events:none}
+.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+.mine{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:12px;padding:10px;margin-bottom:12px}
+.mine img{width:72px;height:69px;object-fit:cover;border-radius:8px;background:var(--stage);flex:none}
+.mine b{display:block}
+.mine span{font-size:13px;color:var(--mute)}
+</style>
+<main>
+<section id="make" class="wrap view" data-view="make">
+<div class="stage" id="stage" aria-label="티셔츠 미리보기">
+  <div class="tabs" role="group" aria-label="프린트 위치">
+    <button id="tFront" aria-pressed="true">앞면</button>
+    <button id="tBack" aria-pressed="false">뒷면</button>
+  </div>
+  <p class="note">※ 프린트는 앞면 또는 뒷면 중 한 곳만 가능해요. 앞·뒤 동시 인쇄는 할 수 없어요.</p>
+  <canvas id="cv" tabindex="0" aria-label="티셔츠 디자인 캔버스. 이미지를 끌어서 옮기고, 모서리를 끌어서 크기를 바꿉니다. 방향키로도 옮길 수 있어요."></canvas>
+  <p class="hint" id="hint"></p>
+</div>
+
+<div class="panel">
+  <div class="card">
+    <h2>이미지 첨부</h2>
+    <div class="row">
+      <button class="btn main" id="upBtn">이미지 선택</button>
+      <button class="btn" id="delBtn" disabled>이미지 삭제</button>
+    </div>
+    <input type="file" id="fileIn" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
+    <p class="fname" id="fname"></p>
+  </div>
+
+  <div class="card" id="adj">
+    <h2>크기 · 위치 조절</h2>
+    <div class="sl"><label for="sz">크기</label><input type="range" id="sz" min="20" max="560" step="1"><output id="oSz"></output></div>
+    <div class="sl"><label for="px">좌우</label><input type="range" id="px" min="0" max="596" step="1"><output id="oPx"></output></div>
+    <div class="sl"><label for="py">상하</label><input type="range" id="py" min="0" max="568" step="1"><output id="oPy"></output></div>
+    <div class="sl"><label for="rt">회전</label><input type="range" id="rt" min="-180" max="180" step="1"><output id="oRt"></output></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="cenBtn">가운데 정렬</button>
+      <button class="btn" id="fitBtn">기본 크기로</button>
+    </div>
+    <label class="chk" style="margin-top:6px"><input type="checkbox" id="mult"> 흰 배경 지우기 <small>(흰 배경 JPG일 때)</small></label>
+  </div>
+
+  <div class="card">
+    <h2>응모하기</h2>
+    <div class="mine" id="mine" hidden><img id="mineImg" alt="내 응모작"><div><b id="mineTitle"></b><span id="mineNote"></span></div></div>
+    <label class="fld"><span>부서명</span><select id="dept"><option value="">부서를 선택해 주세요</option><option>디자인실</option><option>콘텐츠제작실</option><option>books</option><option>academy</option><option>luxx</option><option>cook</option><option>IT</option><option>부암</option><option>학사</option><option>기타</option></select></label>
+    <label class="fld"><span>응모자 이름</span><input id="who" placeholder="예: 홍길동" autocomplete="name"></label>
+    <label class="fld"><span>디자인 제목</span><input id="ttl" placeholder="예: 함께 달리는 50년" maxlength="40"></label>
+    <div class="preview"><span>저장될 파일 이름</span><b id="fnPrev"></b></div>
+    <button class="btn big" id="subBtn">응모작 제출하기</button>
+    <button class="btn wide" id="saveBtn">내 컴퓨터에 이미지로 저장</button>
+    <button class="btn wide warn" id="cancelBtn" hidden>제출 취소</button>
+    <p class="small" id="subNote">1인 1작품이에요. 다시 제출하면 기존 응모작이 바뀌어요. 투표 화면에는 이름 없이 디자인 제목만 보여요. 제출한 휴대폰·브라우저에서만 수정하거나 취소할 수 있어요.</p>
+  </div>
+</div>
+</section>
+
+<style>
+.vhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.vhead h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;font-weight:800}
+.vhead p{margin:4px 0 0;color:var(--mute)}
+.vhead p.rule{color:var(--acc);font-weight:800;font-size:17px;margin-top:6px}
+.left{display:flex;gap:6px;align-items:center;font-weight:800}
+.left i{width:16px;height:16px;border-radius:50%;border:2px solid var(--acc);display:inline-block}
+.left i.on{background:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ent{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ent.picked{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.ent img{display:block;width:100%;aspect-ratio:596/568;object-fit:cover;background:var(--stage);cursor:zoom-in}
+.ent .b{padding:12px 14px 14px;display:grid;gap:8px;flex:1}
+.ent h3{margin:0;font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.ent .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.ent .meta b{color:var(--ink)}
+.tagm{font-size:12px;font-weight:800;color:var(--acc)}
+.vbtn{min-height:44px;border-radius:12px;border:2px solid var(--acc);background:none;color:var(--acc);font-weight:800;cursor:pointer}
+.vbtn.on{background:var(--acc);color:#fff}
+.vbtn:disabled{opacity:.4;cursor:not-allowed}
+.empty{background:var(--soft);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+</style>
+<section id="vote" class="wrap view" data-view="vote" hidden>
+  <div class="vhead">
+    <div><h2>마음에 드는 디자인에 투표해 주세요</h2><p class="rule">투표는 1인당 3표까지만 할 수 있어요.</p><p>서로 다른 작품에 1표씩 · 내 작품에도 투표할 수 있어요 · 마감 전까지 바꿀 수 있어요</p></div>
+    <div class="left" id="left"></div>
+  </div>
+  <div id="vMsg"></div>
+  <div class="grid" id="vGrid"></div>
+</section>
+
+<style>
+.rk{display:grid;gap:10px;max-width:860px}
+.rr{display:grid;grid-template-columns:3em 72px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.rr .n{font-size:26px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.rr.top .n{color:var(--acc)}
+.rr img{width:72px;height:69px;object-fit:cover;border-radius:10px;background:var(--stage)}
+.rr h3{margin:0 0 6px;font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.bar{display:flex;align-items:center;gap:10px}
+.bar div{flex:1;height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .4s}
+.bar b{font-size:15px;min-width:3.2em;text-align:end;font-variant-numeric:tabular-nums}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat div{background:var(--soft);border-radius:14px;padding:10px 16px}
+.stat span{display:block;font-size:13px;color:var(--mute)}
+.stat b{font-size:24px;font-weight:800}
+</style>
+<section id="rank" class="wrap view" data-view="rank" hidden>
+  <div class="vhead"><div><h2>실시간 순위</h2><p>투표가 들어오면 바로 바뀌어요.</p></div></div>
+  <div class="stat"><div><span>응모작</span><b id="sE">0</b></div><div><span>투표 참여</span><b id="sV">0명</b></div></div>
+  <div id="rMsg"></div>
+  <div class="rk" id="rList"></div>
+</section>
+
+<style>
+.adm{display:grid;gap:16px}
+.adm table{width:100%;border-collapse:collapse;font-size:14px}
+.adm th,.adm td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.adm th{font-size:13px;color:var(--mute);font-weight:700}
+.adm td img{width:56px;height:53px;object-fit:cover;border-radius:6px;background:var(--stage);display:block}
+.adm .btn{min-height:38px;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<section id="admin" class="wrap view" data-view="admin" hidden>
+  <div class="vhead"><div><h2>관리자</h2><p>이 화면은 관리자에게만 보여요. 응모자 이름도 여기서만 볼 수 있어요.</p></div></div>
+  <div class="adm">
+    <div class="card">
+      <h2>진행 단계</h2>
+      <label class="fld" style="max-width:420px"><span>단계</span>
+        <select id="modeSel">
+          <option value="auto">날짜에 맞춰 자동 (응모 ~1/22, 투표 1/23~1/29)</option>
+          <option value="submit">응모 받는 중 (투표 닫힘)</option>
+          <option value="vote">투표 받는 중 (응모 닫힘)</option>
+          <option value="closed">모두 마감</option>
+        </select>
+      </label>
+      <p class="small" id="modeNote"></p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">응모작 · 득표 현황</h2><button class="btn main" id="csvBtn">결과 CSV 내려받기</button></div>
+      <table class="stack"><thead><tr><th>순위</th><th>디자인</th><th>제목</th><th>부서</th><th>이름</th><th>득표</th><th></th></tr></thead><tbody id="aBody"></tbody></table>
+      <p class="small" id="aNote"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--soft)}
+footer .in{padding-top:22px;padding-bottom:30px;color:var(--mute);font-size:14px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;padding:6px;min-height:32px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center;z-index:20}
+#toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(10,11,14,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.modal .box{background:var(--card);border-radius:18px;padding:18px;max-width:720px;width:100%;max-height:calc(100vh - 32px);overflow:auto}
+.modal h3{margin:0 0 6px;font-size:18px;overflow-wrap:anywhere}
+.modal p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.modal img{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
+</style>
+<footer><div class="wrap in">응모: 2027년 1월 22일(금)까지 · 투표: 1월 23일(토) ~ 1월 29일(금) · 같은 휴대폰·같은 브라우저로 접속해야 내 응모작과 투표가 이어져요. <button class="lnk" id="admBtn">관리자</button></div></footer>
+<div class="modal" id="pinM" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="box" style="max-width:380px"><h3 id="pT">관리자 PIN 입력</h3><form id="pinF"><label class="fld"><span>PIN 번호</span><input id="pinIn" inputmode="numeric" autocomplete="off" maxlength="12"></label><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="pinX">닫기</button><button class="btn main">확인</button></div></form></div></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="box">
+    <h3 id="mT">이미지를 직접 저장해 주세요</h3>
+    <img id="mImg" alt="">
+    <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn main" id="mClose">닫기</button></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+{
+const SUBMIT_END=Date.UTC(2027,0,22,15), VOTE_END=Date.UTC(2027,0,29,15), MAX_VOTES=3;
+const W=596,H=568,K=2;
+const SHIRT={front:new Image(),back:new Image()};
+const AREA={front:{x:208,y:100,w:180,h:270},back:{x:200,y:75,w:196,h:320}};
+const NAME={front:'앞면',back:'뒷면'};
+const blank=()=>({img:null,file:'',cx:298,cy:235,w:150,ar:1,rot:0,mult:false});
+let D=blank(),side='front',sel=true,drag=null;
+
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+cv.width=W*K;cv.height=H*K;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+
+/* ---------- 편집기 ---------- */
+const layer=document.createElement('canvas'),lx=layer.getContext('2d');
+function drawShirt(c,sd,sc){
+  c.save();
+  if(SHIRT[sd].complete&&SHIRT[sd].naturalWidth)c.drawImage(SHIRT[sd],0,0,W,H);
+  if(D.img){
+    const lw=Math.round(W*sc),lh=Math.round(H*sc);
+    if(layer.width!==lw||layer.height!==lh){layer.width=lw;layer.height=lh}
+    lx.setTransform(1,0,0,1,0,0);lx.globalCompositeOperation='source-over';lx.clearRect(0,0,lw,lh);
+    lx.setTransform(sc,0,0,sc,0,0);
+    lx.save();lx.translate(D.cx,D.cy);lx.rotate(D.rot*Math.PI/180);
+    const h=D.w/D.ar;lx.drawImage(D.img,-D.w/2,-h/2,D.w,h);lx.restore();
+    if(SHIRT[sd].naturalWidth){lx.globalCompositeOperation='destination-in';lx.drawImage(SHIRT[sd],0,0,W,H)}
+    lx.globalCompositeOperation='source-over';
+    if(D.mult)c.globalCompositeOperation='multiply';
+    c.drawImage(layer,0,0,W,H);
+  }
+  c.restore();
+}
+function render(){
+  ctx.setTransform(K,0,0,K,0,0);ctx.clearRect(0,0,W,H);
+  drawShirt(ctx,side,K);
+  if(D.img&&sel){
+    const h=D.w/D.ar;
+    ctx.save();ctx.translate(D.cx,D.cy);ctx.rotate(D.rot*Math.PI/180);
+    ctx.strokeStyle='#ff4f3a';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.strokeRect(-D.w/2,-h/2,D.w,h);ctx.setLineDash([]);
+    ctx.fillStyle='#fff';ctx.lineWidth=2;
+    for(const [x,y] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ctx.beginPath();ctx.rect(x*D.w/2-6,y*h/2-6,12,12);ctx.fill();ctx.stroke()}
+    ctx.restore();
+  }
+}
+function sync(){
+  const has=!!D.img;
+  $('adj').classList.toggle('off-ctl',!has);
+  $('delBtn').disabled=!has;
+  $('sz').value=Math.round(D.w);$('px').value=Math.round(D.cx);$('py').value=Math.round(D.cy);$('rt').value=Math.round(D.rot);
+  $('oSz').textContent=Math.round(D.w);$('oPx').textContent=Math.round(D.cx-298);$('oPy').textContent=Math.round(D.cy);$('oRt').textContent=Math.round(D.rot)+'°';
+  $('mult').checked=D.mult;
+  $('fname').textContent=has?'첨부한 이미지: '+D.file:'배경이 투명한 PNG를 쓰면 가장 깔끔해요.';
+  $('hint').textContent=has?'이미지를 끌어서 옮기고, 모서리 네모를 끌어서 크기를 바꾸세요':'티셔츠를 눌러 이미지를 첨부하거나, 파일을 여기로 끌어다 놓으세요';
+}
+function setSide(s){
+  side=s;
+  $('tFront').setAttribute('aria-pressed',s==='front');$('tBack').setAttribute('aria-pressed',s==='back');
+  render();
+  if(D.img)toast(NAME[s]+' 프린트로 바꿨어요');
+}
+$('tFront').addEventListener('click',()=>setSide('front'));
+$('tBack').addEventListener('click',()=>setSide('back'));
+function fit(a,k){let w=a.w*k;if(w/D.ar>a.h*k)w=a.h*k*D.ar;D.w=w;D.cx=a.x+a.w/2;D.cy=a.y+a.h/2;D.rot=0}
+function load(file){
+  if(!file)return;
+  if(!/^image\//.test(file.type)){toast('이미지 파일만 올릴 수 있어요');return}
+  const r=new FileReader();
+  r.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      D.img=im;D.file=file.name;
+      D.ar=(im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:1;
+      fit(AREA[side],.85);sel=true;sync();render();toast('이미지를 올렸어요');
+    };
+    im.onerror=()=>toast('이미지를 읽지 못했어요. 다른 파일로 해 보세요');
+    im.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+$('upBtn').addEventListener('click',()=>$('fileIn').click());
+$('fileIn').addEventListener('change',e=>{load(e.target.files[0]);e.target.value=''});
+$('delBtn').addEventListener('click',()=>{D=blank();sync();render();toast('이미지를 지웠어요')});
+$('cenBtn').addEventListener('click',()=>{const a=AREA[side];D.cx=a.x+a.w/2;D.cy=a.y+a.h/2;sync();render()});
+$('fitBtn').addEventListener('click',()=>{fit(AREA[side],1);sync();render()});
+$('mult').addEventListener('change',e=>{D.mult=e.target.checked;render()});
+for(const [id,k] of [['sz','w'],['px','cx'],['py','cy'],['rt','rot']]){
+  $(id).addEventListener('input',e=>{D[k]=+e.target.value;sync();render()});
+}
+const stage=$('stage');
+stage.addEventListener('dragover',e=>{e.preventDefault();stage.classList.add('over')});
+stage.addEventListener('dragleave',()=>stage.classList.remove('over'));
+stage.addEventListener('drop',e=>{e.preventDefault();stage.classList.remove('over');load(e.dataTransfer.files[0])});
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,s:W/r.width}}
+function hit(p){
+  const a=-D.rot*Math.PI/180,dx=p.x-D.cx,dy=p.y-D.cy;
+  const lx2=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);
+  const hw=D.w/2,hh=D.w/D.ar/2,tol=Math.max(12,16*p.s);
+  if(sel&&Math.abs(Math.abs(lx2)-hw)<tol&&Math.abs(Math.abs(ly)-hh)<tol)return 'r';
+  if(Math.abs(lx2)<=hw&&Math.abs(ly)<=hh)return 'd';
+  return '';
+}
+cv.addEventListener('pointerdown',e=>{
+  if(!D.img){$('fileIn').click();return}
+  const p=pt(e),h=hit(p);
+  if(!h){sel=false;render();return}
+  drag=h==='r'?{m:'r',r0:Math.max(1,Math.hypot(p.x-D.cx,p.y-D.cy)),w0:D.w}:{m:'d',x0:p.x,y0:p.y,cx:D.cx,cy:D.cy};
+  sel=true;cv.setPointerCapture(e.pointerId);render();
+});
+cv.addEventListener('pointermove',e=>{
+  const p=pt(e);
+  if(!drag){cv.style.cursor=!D.img?'pointer':({r:'nwse-resize',d:'move'}[hit(p)]||'default');return}
+  if(drag.m==='d'){D.cx=clamp(drag.cx+p.x-drag.x0,0,W);D.cy=clamp(drag.cy+p.y-drag.y0,0,H)}
+  else{D.w=clamp(drag.w0*Math.hypot(p.x-D.cx,p.y-D.cy)/drag.r0,20,560)}
+  sync();render();
+});
+const end=()=>{drag=null};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('keydown',e=>{
+  if(!D.img)return;
+  const st=e.shiftKey?10:2,m={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
+  if(!m)return;e.preventDefault();D.cx=clamp(D.cx+m[0],0,W);D.cy=clamp(D.cy+m[1],0,H);sel=true;sync();render();
+});
+
+/* ---------- 이름·저장 ---------- */
+const clean=v=>(v||'').replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim();
+const fields=['dept','who','ttl'];
+const fileName=()=>fields.map(id=>clean($(id).value)).filter(Boolean).join('_')+'.png';
+function updName(){
+  const p=fields.map(id=>clean($(id).value));
+  $('fnPrev').textContent=(p[0]||'부서명')+'_'+(p[1]||'이름')+'_'+(p[2]||'디자인제목')+'.png';
+  for(const id of fields)if($(id).value.trim())$(id).classList.remove('bad');
+}
+for(const id of fields){$(id).addEventListener('input',updName);$(id).addEventListener('change',updName)}
+function ready(){
+  if(!D.img){toast('먼저 이미지를 첨부해 주세요');return false}
+  const miss=fields.filter(id=>!clean($(id).value));
+  if(miss.length){for(const id of miss)$(id).classList.add('bad');$(miss[0]).focus();toast('부서를 고르고 이름과 디자인 제목을 적어 주세요');return false}
+  return true;
+}
+function exportCanvas(){
+  const [dept,who,ttl]=fields.map(id=>$(id).value.trim());
+  const sc=2,pad=60,head=170,lab=70,sw=W*sc,sh=H*sc;
+  const c=document.createElement('canvas');
+  c.width=sw+pad*2;c.height=pad+head+sh+lab+pad/2;
+  const x=c.getContext('2d');
+  x.fillStyle='#dcdfe5';x.fillRect(0,0,c.width,c.height);
+  x.textAlign='center';
+  x.fillStyle='#15171c';x.font='800 64px Pretendard, sans-serif';x.fillText(ttl,c.width/2,pad+64);
+  x.fillStyle='#5d636f';x.font='500 40px Pretendard, sans-serif';x.fillText(dept+' · '+who,c.width/2,pad+130);
+  x.save();x.translate(pad,pad+head);x.scale(sc,sc);drawShirt(x,side,sc);x.restore();
+  x.fillStyle='#15171c';x.font='700 40px Pretendard, sans-serif';x.fillText(NAME[side]+' 프린트',pad+sw/2,pad+head+sh+50);
+  return c;
+}
+function entryImage(){
+  const sc=1.2,c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);
+  const x=c.getContext('2d');x.fillStyle='#dcdfe5';x.fillRect(0,0,c.width,c.height);
+  x.save();x.scale(sc,sc);drawShirt(x,side,sc);x.restore();
+  for(const q of [.86,.76,.64,.5]){const u=c.toDataURL('image/jpeg',q);if(u.length<220000)return u}
+  return c.toDataURL('image/jpeg',.4);
+}
+function showModal(title,src,html){
+  $('mT').textContent=title;$('mImg').src=src;$('mImg').alt=title;
+  $('modal').classList.add('on');$('mClose').focus();
+}
+function download(name,blob){
+  const u=URL.createObjectURL(blob),el=document.createElement('a');
+  el.href=u;el.download=name;document.body.appendChild(el);el.click();el.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+$('saveBtn').addEventListener('click',()=>{
+  if(!ready())return;
+  const c=exportCanvas(),name=fileName();
+  c.toBlob(b=>{if(b){download(name,b);toast('저장했어요 · '+name)}else toast('저장하지 못했어요')},'image/png');
+});
+$('mClose').addEventListener('click',()=>$('modal').classList.remove('on'));
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classList.remove('on');$('pinM').classList.remove('on')}});
+
+/* ---------- 공유 데이터 ---------- */
+const FB={apiKey:"AIzaSyCgCzxxFHwL_5jqfivK0yefXKYHOvlur3Q",authDomain:"sisa-50th.firebaseapp.com",projectId:"sisa-50th",storageBucket:"sisa-50th.firebasestorage.app",messagingSenderId:"382798627114",appId:"1:382798627114:web:63649b3d8580a7c60c5e53"};
+let db=null,uid=null,isAdmin=false,isOwner=false,live=false,mode='auto',infoOff=null;
+let entries=new Map(),votes=new Map(),infos=new Map(),loaded=false,vBusy=false;
+const okImg=s=>typeof s==='string'&&s.startsWith('data:image/jpeg;base64,');
+function phase(){if(mode==='submit'||mode==='vote'||mode==='closed')return mode;const t=Date.now();return t<SUBMIT_END?'submit':t<VOTE_END?'vote':'closed'}
+function werr(e){
+  const c=e&&e.code;
+  if(c==='permission-denied')toast('저장 권한이 없어요. 새로고침한 뒤 다시 해 주세요');
+  else if(c==='resource-exhausted')toast('사용량이 많아요. 잠시 후 다시 해 주세요');
+  else if(c==='unavailable')toast('인터넷 연결을 확인해 주세요');
+  else toast('저장하지 못했어요. 잠시 후 다시 해 주세요');
+}
+function tally(){
+  const c=new Map([...entries.keys()].map(k=>[k,0]));let voters=0;
+  for(const v of votes.values()){
+    const p=Array.isArray(v.picks)?[...new Set(v.picks)].filter(x=>c.has(x)).slice(0,MAX_VOTES):[];
+    if(p.length)voters++;for(const x of p)c.set(x,c.get(x)+1);
+  }
+  return{c,voters};
+}
+function myPicks(){const v=votes.get(uid);return v&&Array.isArray(v.picks)?[...new Set(v.picks)].filter(x=>entries.has(x)).slice(0,MAX_VOTES):[]}
+function hash(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+
+/* 헤더 · 단계 */
+function dday(t){const now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),b=new Date(t-1);const d=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-a)/864e5);return d>0?'D-'+d:d===0?'오늘 마감':'마감'}
+function head(){
+  const ph=phase();
+  $('ddS').textContent=ph==='submit'?dday(SUBMIT_END):'마감';
+  $('ddV').textContent=ph==='submit'?'1/23 시작':ph==='vote'?dday(VOTE_END):'마감';
+  $('dueS').classList.toggle('now',ph==='submit');$('dueV').classList.toggle('now',ph==='vote');
+  $('phase').textContent={submit:'지금은 응모 기간이에요',vote:'지금은 투표 기간이에요',closed:'공모가 모두 끝났어요'}[ph];
+}
+
+/* 제출 */
+let confirmUntil=0;
+function makeUI(){
+  const ph=phase(),mine=uid&&entries.get(uid);
+  $('mine').hidden=!mine;
+  if(mine){$('mineImg').src=okImg(mine.img)?mine.img:'';$('mineTitle').textContent=mine.title||'(제목 없음)';$('mineNote').textContent='제출 완료 · '+NAME[mine.side==='back'?'back':'front']+' 프린트'}
+  const can=live&&(ph==='submit'||isAdmin);
+  $('subBtn').disabled=!can;
+  $('subBtn').textContent=!live?'연결 중…':!can?'응모 기간이 끝났어요':mine?'응모작 다시 제출하기 (교체)':'응모작 제출하기';
+  $('cancelBtn').hidden=!(mine&&can);
+}
+$('subBtn').addEventListener('click',async()=>{
+  if(!live||!uid){toast('연결 중이에요. 잠시 후 다시 눌러 주세요');return}
+  if(phase()!=='submit'&&!isAdmin){toast('응모 기간이 끝났어요');return}
+  if(!ready())return;
+  if(entries.has(uid)&&Date.now()>confirmUntil){confirmUntil=Date.now()+5000;$('subBtn').textContent='한 번 더 누르면 기존 응모작이 바뀌어요';setTimeout(makeUI,5000);return}
+  confirmUntil=0;
+  const [dept,who,ttl]=fields.map(id=>$(id).value.trim());
+  $('subBtn').disabled=true;$('subBtn').textContent='제출하는 중…';
+  try{
+    await db.doc('info/'+uid).set({dept,name:who,title:ttl,at:Date.now()});
+    await db.doc('entries/'+uid).set({title:ttl,side,img:entryImage(),at:Date.now()});
+    toast('응모작을 제출했어요! 투표는 1월 23일부터 시작돼요');
+  }catch(e){werr(e)}
+  makeUI();
+});
+let cancelUntil=0;
+$('cancelBtn').addEventListener('click',async()=>{
+  if(Date.now()>cancelUntil){cancelUntil=Date.now()+5000;$('cancelBtn').textContent='한 번 더 누르면 응모가 취소돼요';setTimeout(()=>{$('cancelBtn').textContent='제출 취소'},5000);return}
+  cancelUntil=0;$('cancelBtn').textContent='제출 취소';
+  try{await db.doc('entries/'+uid).delete();await db.doc('info/'+uid).delete();toast('응모를 취소했어요')}catch(e){werr(e)}
+});
+
+/* 투표 */
+const cards=new Map();
+function voteUI(){
+  const ph=phase(),{c}=tally(),mp=myPicks(),n=entries.size;
+  $('nCount').hidden=!n;$('nCount').textContent=n;
+  $('left').innerHTML=live&&ph==='vote'?'남은 표 '+Array.from({length:MAX_VOTES},(_,i)=>'<i class="'+(i<MAX_VOTES-mp.length?'on':'')+'"></i>').join('')+' <span>'+(MAX_VOTES-mp.length)+'/'+MAX_VOTES+'</span>':'';
+  const msg=$('vMsg');
+  let m='';
+  if(!live)m=loaded?'':'<div class="empty"><b>불러오는 중…</b>잠시만 기다려 주세요.</div>';
+  else if(ph==='submit'&&!isAdmin)m='<div class="empty"><b>투표는 1월 23일(토)에 시작해요</b>지금까지 '+n+'개 작품이 응모됐어요. 응모 기간에는 작품이 공개되지 않아요.</div>';
+  else if(!n)m='<div class="empty"><b>아직 응모작이 없어요</b>첫 번째 응모작을 기다리고 있어요.</div>';
+  msg.innerHTML=m;
+  const grid=$('vGrid'),show=live&&(ph!=='submit'||isAdmin);
+  grid.hidden=!show;if(!show)return;
+  for(const [id,el] of cards)if(!entries.has(id)){el.remove();cards.delete(id)}
+  const ids=[...entries.keys()].sort((a,b)=>hash(uid+a)-hash(uid+b));
+  for(const id of ids){
+    const e=entries.get(id);let el=cards.get(id);
+    if(!el){
+      el=document.createElement('article');el.className='ent';
+      el.innerHTML='<img alt=""><div class="b"><span class="tagm" hidden>내 작품</span><h3></h3><div class="meta"><span class="sd"></span><span><b class="ct">0</b>표</span></div><button class="vbtn"></button></div>';
+      el.querySelector('img').addEventListener('click',()=>{const x=entries.get(id);if(x&&okImg(x.img))showModal(x.title||'응모작',x.img,false)});
+      el.querySelector('.vbtn').addEventListener('click',()=>toggle(id));
+      cards.set(id,el);
+    }
+    grid.appendChild(el);
+    const im=el.querySelector('img');const src=okImg(e.img)?e.img:'';if(im.dataset.s!==String(e.at)){im.src=src;im.dataset.s=String(e.at)}
+    im.alt=(e.title||'응모작')+' 디자인';
+    el.querySelector('h3').textContent=e.title||'(제목 없음)';
+    el.querySelector('.sd').textContent=(e.side==='back'?'뒷면':'앞면')+' 프린트';
+    el.querySelector('.ct').textContent=c.get(id)||0;
+    el.querySelector('.tagm').hidden=id!==uid;
+    const on=mp.includes(id),b=el.querySelector('.vbtn');
+    el.classList.toggle('picked',on);b.classList.toggle('on',on);
+    b.textContent=ph!=='vote'?(ph==='closed'?'투표 마감':'투표 전'):on?'✓ 투표함 (취소)':'투표하기';
+    b.disabled=ph!=='vote';
+  }
+}
+async function toggle(id){
+  if(phase()!=='vote'){toast('지금은 투표 기간이 아니에요');return}
+  if(!uid){toast('연결 중이에요. 잠시 후 다시 눌러 주세요');return}
+  if(vBusy)return;
+  let p=myPicks();
+  if(p.includes(id))p=p.filter(x=>x!==id);
+  else{if(p.length>=MAX_VOTES){toast('3표를 모두 썼어요. 다른 작품의 투표를 취소하면 다시 고를 수 있어요');return}p=[...p,id]}
+  vBusy=true;
+  try{await db.doc('votes/'+uid).set({picks:p,at:Date.now()})}catch(e){werr(e)}
+  vBusy=false;
+}
+
+/* 순위 */
+const rows=new Map();
+function sorted(){const {c,voters}=tally();return{voters,list:[...entries.keys()].map(id=>({id,n:c.get(id)||0,e:entries.get(id)})).sort((a,b)=>b.n-a.n||(a.e.at||0)-(b.e.at||0))}}
+function rankUI(){
+  const ph=phase(),{voters,list}=sorted();
+  $('sE').textContent=entries.size;$('sV').textContent=voters+'명';
+  const show=live&&(ph!=='submit'||isAdmin);
+  $('rMsg').innerHTML=!live?(loaded?'':'<div class="empty"><b>불러오는 중…</b>잠시만 기다려 주세요.</div>'):!show?'<div class="empty"><b>순위는 투표가 시작되는 1월 23일부터 보여요</b></div>':!list.length?'<div class="empty"><b>아직 응모작이 없어요</b></div>':'';
+  const box=$('rList');box.hidden=!show;if(!show)return;
+  for(const [id,el] of rows)if(!entries.has(id)){el.remove();rows.delete(id)}
+  const max=Math.max(1,...list.map(r=>r.n));let prev=-1,rk=0;
+  list.forEach((r,i)=>{
+    if(r.n!==prev){rk=i+1;prev=r.n}
+    let el=rows.get(r.id);
+    if(!el){el=document.createElement('div');el.className='rr';el.innerHTML='<div class="n"></div><img alt=""><div><h3></h3><div class="bar"><div><i></i></div><b></b></div></div>';rows.set(r.id,el)}
+    box.appendChild(el);
+    const im=el.querySelector('img');if(im.dataset.s!==String(r.e.at)){im.src=okImg(r.e.img)?r.e.img:'';im.dataset.s=String(r.e.at)}
+    im.alt=(r.e.title||'응모작')+' 디자인';
+    el.classList.toggle('top',rk<=3&&r.n>0);
+    el.querySelector('.n').textContent=rk;
+    el.querySelector('h3').textContent=r.e.title||'(제목 없음)';
+    el.querySelector('i').style.width=(r.n/max*100)+'%';
+    el.querySelector('.bar b').textContent=r.n+'표';
+  });
+}
+
+/* 관리자 */
+const delAsk=new Map();
+function adminUI(){
+  $('navAdmin').hidden=!isAdmin;if(!isAdmin)return;
+  $('modeSel').value=mode;
+  const ph=phase();
+  $('modeNote').textContent='현재 적용 중: '+{submit:'응모 받는 중',vote:'투표 받는 중',closed:'모두 마감'}[ph]+(mode==='auto'?' (날짜 기준 자동)':' (수동 설정)');
+  const {list,voters}=sorted();
+  const body=$('aBody');body.textContent='';
+  let prev=-1,rk=0;
+  list.forEach((r,i)=>{
+    if(r.n!==prev){rk=i+1;prev=r.n}
+    const inf=infos.get(r.id)||{};
+    const tr=document.createElement('tr');
+    const cells=[String(rk),'',r.e.title||'',inf.dept||'',inf.name||'',r.n+'표',''];
+    cells.forEach((t,k)=>{const td=document.createElement('td');td.dataset.l=['순위','디자인','제목','부서','이름','득표',''][k];td.textContent=t;tr.appendChild(td)});
+    const im=document.createElement('img');im.alt='';im.src=okImg(r.e.img)?r.e.img:'';im.style.cursor='zoom-in';im.addEventListener('click',()=>okImg(r.e.img)&&showModal(r.e.title||'응모작',r.e.img,false));tr.children[1].appendChild(im);
+    if(isOwner){
+      const b=document.createElement('button');b.className='btn warn';b.textContent=delAsk.get(r.id)>Date.now()?'정말 삭제':'삭제';
+      b.addEventListener('click',async()=>{
+        if(!(delAsk.get(r.id)>Date.now())){delAsk.set(r.id,Date.now()+5000);b.textContent='정말 삭제';setTimeout(()=>{b.textContent='삭제'},5000);return}
+        delAsk.delete(r.id);
+        try{await db.doc('entries/'+r.id).delete();await db.doc('info/'+r.id).delete();toast('응모작을 삭제했어요')}catch(e){werr(e)}
+      });
+      tr.children[6].appendChild(b);
+    }
+    body.appendChild(tr);
+  });
+  $('aNote').textContent='응모작 '+list.length+'개 · 투표 참여 '+voters+'명'+'';
+}
+$('modeSel').addEventListener('change',async e=>{
+  const v=e.target.value;
+  try{await db.doc('config/main').set({mode:v,at:Date.now()});toast('진행 단계를 바꿨어요')}catch(err){werr(err);e.target.value=mode}
+});
+$('csvBtn').addEventListener('click',async()=>{
+  const {list}=sorted();let prev=-1,rk=0;
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const lines=[['순위','제목','부서','이름','득표','프린트 위치'].map(q).join(',')];
+  list.forEach((r,i)=>{if(r.n!==prev){rk=i+1;prev=r.n}const f=infos.get(r.id)||{};lines.push([rk,r.e.title||'',f.dept||'',f.name||'',r.n,r.e.side==='back'?'뒷면':'앞면'].map(q).join(','))});
+  const csv='﻿'+lines.join('\r\n');
+  download('단체티_공모_결과.csv',new Blob([csv],{type:'text/csv'}));toast('결과를 내려받았어요');
+});
+
+/* 화면 전환 */
+function route(){
+  let v=(location.hash||'#make').slice(1);
+  if(!['make','vote','rank','admin'].includes(v)||(v==='admin'&&!isAdmin))v='make';
+  for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;
+  for(const a of document.querySelectorAll('nav a')){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  if(v==='make')render();
+}
+window.addEventListener('hashchange',route);
+function refresh(){head();makeUI();voteUI();rankUI();adminUI()}
+
+function enterAdmin(){
+  isAdmin=isOwner=true;
+  if(!infoOff)infoOff=db.collection('info').onSnapshot(s=>{infos=new Map(s.docs.map(x=>[x.id,x.data()]));adminUI()},()=>{});
+  refresh();
+}
+$('admBtn').addEventListener('click',()=>{if(isAdmin){location.hash='#admin';return}if(!live){toast('연결 중이에요');return}$('pinM').classList.add('on');$('pinIn').value='';$('pinIn').focus()});
+$('pinX').addEventListener('click',()=>$('pinM').classList.remove('on'));
+$('pinF').addEventListener('submit',async e=>{
+  e.preventDefault();const pin=$('pinIn').value.trim();if(!pin)return;
+  try{await db.doc('admins/'+uid).set({pin,at:Date.now()});$('pinM').classList.remove('on');enterAdmin();location.hash='#admin';toast('관리자로 들어왔어요')}
+  catch(err){toast('PIN이 맞지 않아요')}
+});
+(async()=>{
+  if(!window.firebase){loaded=true;refresh();route();toast('서버에 연결하지 못했어요. 새로고침해 주세요');return}
+  try{
+    firebase.initializeApp(FB);db=firebase.firestore();
+    const cred=await firebase.auth().signInAnonymously();uid=cred.user.uid;
+  }catch(e){loaded=true;refresh();route();toast('서버에 연결하지 못했어요. 새로고침해 주세요');return}
+  live=true;refresh();route();
+  try{const a=await db.doc('admins/'+uid).get();if(a.exists)enterAdmin()}catch(e){}
+  route();
+  const timer=setTimeout(()=>{if(!loaded)toast('데이터를 아직 불러오지 못했어요. 연결을 확인해 주세요')},10000);
+  db.collection('entries').onSnapshot(s=>{entries=new Map(s.docs.map(x=>[x.id,x.data()]));if(!s.metadata.fromCache){loaded=true;clearTimeout(timer)}refresh()},()=>{loaded=true;refresh()});
+  db.collection('votes').onSnapshot(s=>{votes=new Map(s.docs.map(x=>[x.id,x.data()]));refresh()},()=>{});
+  db.doc('config/main').onSnapshot(s=>{const m=s.exists?s.data().mode:'auto';mode=['auto','submit','vote','closed'].includes(m)?m:'auto';refresh()},()=>{});
+  setInterval(refresh,60000);
+})();
+
+SHIRT.front.onload=SHIRT.back.onload=render;SHIRT.front.src='front.webp';SHIRT.back.src='back.webp';
+updName();sync();refresh();route();
+}
+</script>
+</body>
+</html>
