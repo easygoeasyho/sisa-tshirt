@@ -39,6 +39,18 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // 인쇄용 원본 PNG (본인과 관리자만 볼 수 있음, 조각으로 나눠 저장)
+    match /art/{uid} {
+      allow read: if me(uid) || isAdmin();
+      allow create, update: if me(uid) && request.resource.data.n is int && request.resource.data.n <= 20;
+      allow delete: if me(uid) || isAdmin();
+      match /parts/{part} {
+        allow read: if me(uid) || isAdmin();
+        allow create, update: if me(uid) && request.resource.data.d is string && request.resource.data.d.size() < 1000000;
+        allow delete: if me(uid) || isAdmin();
+      }
+    }
+
     // 진행 단계 설정 (관리자만 변경)
     match /config/{doc} {
       allow read: if signedIn();

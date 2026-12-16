@@ -85,18 +85,18 @@ nav small{font-size:12px;font-weight:800;background:var(--gold);color:var(--ink)
 .sides button[aria-pressed=true]{background:var(--ink);color:#fff}
 .cvw{position:relative}
 .tools{position:absolute;right:0;top:0;display:grid;gap:6px}
-.vsides{display:grid;gap:3px;background:var(--ink);border-radius:14px;padding:4px;margin-bottom:4px;box-shadow:0 2px 6px rgba(60,40,10,.12)}
-.vsides button{height:40px;border:0;border-radius:10px;background:none;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;opacity:.75}
-.vsides button[aria-pressed=true]{background:#fff;color:var(--ink);opacity:1}
+.vsides{display:grid;gap:3px;background:#fff;border-radius:14px;padding:4px;margin-bottom:4px;box-shadow:0 2px 6px rgba(60,40,10,.12)}
+.vsides button{height:40px;border:0;border-radius:10px;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.vsides button[aria-pressed=true]{background:var(--ink);color:#fff}
 @media(max-width:760px){.vsides{border-radius:12px;padding:3px}.vsides button{height:34px;font-size:14px}}
 .tb{width:52px;height:52px;border:0;border-radius:14px;background:#fff;color:var(--ink);display:grid;place-items:center;align-content:center;gap:1px;cursor:pointer;box-shadow:0 2px 6px rgba(60,40,10,.12);font:inherit}
 .tb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tb span{font-size:10.5px;font-weight:700;line-height:1}
-.tb.k{background:var(--ink);color:#fff}
+.tb.on{background:var(--ink);color:#fff}
 .tb:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:760px){.tb{width:44px;height:44px;border-radius:12px}.tb svg{width:19px;height:19px}.tb span{font-size:9.5px}}
 .ch{display:flex;justify-content:space-between;align-items:baseline}
-.bytes{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bytes{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.bytes b{font-weight:700;color:var(--ink)}.bytes small{font-size:10.5px}
 .cols{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .fx{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
 .fx .sl{grid-template-columns:3.4em minmax(0,1fr) 3.4em 30px}
@@ -154,7 +154,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
     <canvas id="cv" tabindex="0" aria-label="티셔츠 디자인 캔버스. 이미지나 글자를 눌러 고르고, 끌어서 옮기고, 모서리를 끌어서 크기를 바꿉니다."></canvas>
     <div class="tools">
       <div class="vsides" role="group" aria-label="프린트 위치"><button id="tFront" aria-pressed="true" aria-label="앞면 프린트">앞</button><button id="tBack" aria-pressed="false" aria-label="뒷면 프린트">뒤</button></div>
-      <button class="tb k" id="upBtn" aria-label="이미지 올리기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>이미지</span></button>
+      <button class="tb" id="upBtn" aria-label="이미지 올리기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>이미지</span></button>
       <button class="tb" id="txtBtn" aria-label="글자 추가"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>글자</span></button>
       <button class="tb" id="delBtn" aria-label="선택한 것 삭제" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>삭제</span></button>
     </div>
@@ -164,7 +164,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 
 <div class="panel">
   <div class="card off-ctl" id="txtCard">
-    <div class="ch"><h2>글자 넣기</h2><span class="bytes" id="bytes">0/50 byte</span></div>
+    <div class="ch"><h2>글자 넣기</h2><span class="bytes"><b id="bytes">0/50 byte</b> <small>(한글 2byte·영문 1byte)</small></span></div>
     <label class="fld"><span>문구</span><input id="txt" placeholder="티셔츠에 넣을 문구" autocomplete="off"></label>
     <label class="fld"><span>폰트</span><select id="font"><optgroup label="한글 폰트"><option value="Black Han Sans" style="font-family:'Black Han Sans';font-weight:400">블랙한산스</option><option value="Do Hyeon" style="font-family:'Do Hyeon';font-weight:400">도현</option><option value="Jua" style="font-family:'Jua';font-weight:400">주아</option><option value="Noto Sans KR" style="font-family:'Noto Sans KR';font-weight:900">본고딕 굵게</option><option value="Gowun Dodum" style="font-family:'Gowun Dodum';font-weight:400">고운돋움</option><option value="Gowun Batang" style="font-family:'Gowun Batang';font-weight:700">고운바탕</option><option value="Nanum Myeongjo" style="font-family:'Nanum Myeongjo';font-weight:800">나눔명조</option><option value="Song Myung" style="font-family:'Song Myung';font-weight:400">송명</option><option value="Yeon Sung" style="font-family:'Yeon Sung';font-weight:400">연성</option><option value="Gugi" style="font-family:'Gugi';font-weight:400">구기</option><option value="Dongle" style="font-family:'Dongle';font-weight:700">동글</option><option value="Gaegu" style="font-family:'Gaegu';font-weight:700">개구</option><option value="Nanum Pen Script" style="font-family:'Nanum Pen Script';font-weight:400">나눔펜</option><option value="Hi Melody" style="font-family:'Hi Melody';font-weight:400">하이멜로디</option></optgroup><optgroup label="영문 폰트"><option value="Bebas Neue" style="font-family:'Bebas Neue';font-weight:400">Bebas Neue</option><option value="Anton" style="font-family:'Anton';font-weight:400">Anton</option><option value="Montserrat" style="font-family:'Montserrat';font-weight:900">Montserrat Black</option><option value="Bungee" style="font-family:'Bungee';font-weight:400">Bungee</option><option value="Righteous" style="font-family:'Righteous';font-weight:400">Righteous</option><option value="Playfair Display" style="font-family:'Playfair Display';font-weight:900">Playfair Display</option><option value="Abril Fatface" style="font-family:'Abril Fatface';font-weight:400">Abril Fatface</option><option value="Pacifico" style="font-family:'Pacifico';font-weight:400">Pacifico</option><option value="Lobster" style="font-family:'Lobster';font-weight:400">Lobster</option><option value="Caveat" style="font-family:'Caveat';font-weight:700">Caveat</option><option value="Permanent Marker" style="font-family:'Permanent Marker';font-weight:400">Permanent Marker</option></optgroup></select></label>
     <div class="fld"><span>색상</span><div class="cols" id="sws"><button class="sw" data-c="#1F1D1A" style="background:#1F1D1A" aria-label="검정"></button><button class="sw" data-c="#FFFFFF" style="background:#FFFFFF" aria-label="흰색"></button><button class="sw" data-c="#FFC83D" style="background:#FFC83D" aria-label="골드"></button><button class="sw" data-c="#E5484D" style="background:#E5484D" aria-label="빨강"></button><button class="sw" data-c="#1F3A93" style="background:#1F3A93" aria-label="남색"></button><button class="sw" data-c="#1F9D55" style="background:#1F9D55" aria-label="초록"></button><button class="sw" data-c="#8A5A00" style="background:#8A5A00" aria-label="갈색"></button><button class="sw" data-c="#9AA0A6" style="background:#9AA0A6" aria-label="회색"></button><label class="cpk" title="직접 고르기"><input type="color" id="col" value="#1F1D1A" aria-label="색상 직접 고르기"></label></div></div>
@@ -175,7 +175,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
       <div class="sl"><label for="fLs">자간</label><input type="range" id="fLs" min="-6" max="30" step="1" value="0"><output id="ofLs"></output><span></span></div>
       <div style="text-align:right"><button class="lnk" id="fxReset" type="button">효과 초기화</button></div>
     </div>
-    <p class="small" style="margin-top:4px">‘글자’ 버튼으로 추가하고, 티셔츠 위 글자를 눌러 수정해요. 한글 2byte·영문 1byte, 모두 합쳐 50byte까지예요. 모든 폰트는 상업적 이용이 가능한 오픈 라이선스(OFL)예요.</p>
+    <p class="small" style="margin-top:4px">모든 폰트는 상업적 이용이 가능한 오픈 라이선스(OFL)예요.</p>
   </div>
 
   <div class="card off-ctl" id="adj">
@@ -411,6 +411,7 @@ function sync(){
   const l=L[S],isT=l&&l.t==='txt';
   $('adj').classList.toggle('off-ctl',!l);
   $('delBtn').disabled=!l;
+  $('upBtn').classList.toggle('on',!!(l&&l.t==='img'));$('txtBtn').classList.toggle('on',!!(l&&l.t==='txt'));
   $('txtCard').classList.toggle('off-ctl',!isT);
   if(l){
     const sz=l.t==='img'?l.w:l.size;
@@ -567,6 +568,34 @@ function exportCanvas(){
   x.fillStyle='#1F1D1A';x.font='700 40px "Noto Sans KR", sans-serif';x.fillText(NAME[side]+' 프린트',pad+sw/2,pad+head+sh+50);
   return c;
 }
+function printImage(){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,sc=6;
+  for(const l of L){
+    if(l.t==='txt'&&!l.text.trim())continue;
+    const g=geo(l),a=l.rot*Math.PI/180,c=Math.abs(Math.cos(a)),s2=Math.abs(Math.sin(a));
+    const bw=(g.w*c+g.h*s2)/2,bh=(g.w*s2+g.h*c)/2;
+    x0=Math.min(x0,l.cx-bw);x1=Math.max(x1,l.cx+bw);y0=Math.min(y0,l.cy-bh);y1=Math.max(y1,l.cy+bh);
+    if(l.t==='img')sc=Math.max(1,Math.min(12,l.img.naturalWidth/l.w||sc));
+  }
+  if(x1<x0)return null;
+  const pw=x1-x0,ph=y1-y0;sc=Math.min(sc,3000/Math.max(pw,ph));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(pw*sc));c.height=Math.max(1,Math.round(ph*sc));
+  const x=c.getContext('2d');x.setTransform(sc,0,0,sc,-x0*sc,-y0*sc);
+  for(const l of L)drawLayer(x,l);
+  return c.toDataURL('image/png');
+}
+async function saveArt(){
+  const url=printImage();if(!url)return;
+  const CH=900000,n=Math.ceil(url.length/CH);
+  for(let i=0;i<n;i++)await db.doc('art/'+uid+'/parts/'+i).set({d:url.slice(i*CH,(i+1)*CH)});
+  await db.doc('art/'+uid).set({n,at:Date.now()});
+}
+async function loadArt(id){
+  const m=await db.doc('art/'+id).get();if(!m.exists)return null;
+  const n=m.data().n;let s='';
+  for(let i=0;i<n;i++){const p=await db.doc('art/'+id+'/parts/'+i).get();if(!p.exists)return null;s+=p.data().d}
+  return s.startsWith('data:image/png;base64,')?s:null;
+}
 function entryImage(){
   const sc=1.2,c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);
   const x=c.getContext('2d');x.fillStyle='#E7E1D4';x.fillRect(0,0,c.width,c.height);
@@ -648,6 +677,7 @@ $('subBtn').addEventListener('click',async()=>{
   try{
     await db.doc('info/'+uid).set({dept,name:who,title:ttl,at:Date.now()});
     await db.doc('entries/'+uid).set({title:ttl,side,img:entryImage(),at:Date.now()});
+    try{await saveArt()}catch(e){toast('인쇄용 원본 저장에 실패했어요. 다시 제출해 주세요')}
     toast('응모작을 제출했어요! 투표는 1월 23일부터 시작돼요');
   }catch(e){werr(e)}
   makeUI();
@@ -656,7 +686,7 @@ let cancelUntil=0;
 $('cancelBtn').addEventListener('click',async()=>{
   if(Date.now()>cancelUntil){cancelUntil=Date.now()+5000;$('cancelBtn').textContent='한 번 더 누르면 응모가 취소돼요';setTimeout(()=>{$('cancelBtn').textContent='제출 취소'},5000);return}
   cancelUntil=0;$('cancelBtn').textContent='제출 취소';
-  try{await db.doc('entries/'+uid).delete();await db.doc('info/'+uid).delete();toast('응모를 취소했어요')}catch(e){werr(e)}
+  try{await db.doc('entries/'+uid).delete();await db.doc('info/'+uid).delete();db.doc('art/'+uid).delete().catch(()=>{});toast('응모를 취소했어요')}catch(e){werr(e)}
 });
 
 /* 투표 */
@@ -757,10 +787,13 @@ function adminUI(){
       b.addEventListener('click',async()=>{
         if(!(delAsk.get(r.id)>Date.now())){delAsk.set(r.id,Date.now()+5000);b.textContent='정말 삭제';setTimeout(()=>{b.textContent='삭제'},5000);return}
         delAsk.delete(r.id);
-        try{await db.doc('entries/'+r.id).delete();await db.doc('info/'+r.id).delete();toast('응모작을 삭제했어요')}catch(e){werr(e)}
+        try{await db.doc('entries/'+r.id).delete();await db.doc('info/'+r.id).delete();db.doc('art/'+r.id).delete().catch(()=>{});toast('응모작을 삭제했어요')}catch(e){werr(e)}
       });
       tr.children[6].appendChild(b);
     }
+    const pb=document.createElement('button');pb.className='btn';pb.textContent='인쇄용 PNG';pb.style.marginInlineEnd='6px';
+    pb.addEventListener('click',async()=>{pb.disabled=true;pb.textContent='불러오는 중…';try{const u=await loadArt(r.id);if(!u){toast('인쇄용 원본이 없어요');return}const b=await (await fetch(u)).blob();const nm=[inf.dept,inf.name,r.e.title].map(clean).filter(Boolean).join('_')+'_인쇄용.png';download(nm,b);toast('인쇄용 PNG를 내려받았어요')}catch(e){toast('불러오지 못했어요')}finally{pb.disabled=false;pb.textContent='인쇄용 PNG'}});
+    tr.children[6].prepend(pb);
     body.appendChild(tr);
   });
   $('aNote').textContent='응모작 '+list.length+'개 · 투표 참여 '+voters+'명'+'';
