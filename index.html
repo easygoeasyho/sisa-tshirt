@@ -79,7 +79,7 @@ nav small{font-size:12px;font-weight:800;background:var(--gold);color:var(--ink)
 .tabs{display:flex;gap:2px;background:var(--card);padding:3px;border-radius:999px;width:max-content}
 .tabs button{min-height:32px;padding:0 14px;border:0;border-radius:999px;background:none;font-weight:700;font-size:13px;cursor:pointer;color:var(--mute)}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
-.note{text-align:center;color:var(--mute);font-size:13px;margin:2px 0 4px;white-space:nowrap;overflow:hidden}
+.note{text-align:center;color:var(--mute);font-size:13px;margin:0 0 2px;white-space:nowrap;overflow:hidden}
 .sides{display:flex;background:#fff;border-radius:999px;padding:3px;gap:2px}
 .sides button{flex:1;min-height:36px;border:0;border-radius:999px;background:none;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
 .sides button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -150,6 +150,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 <section id="make" class="wrap view" data-view="make">
 <div class="stage" id="stage" aria-label="티셔츠 미리보기">
   <p class="note" id="note">※ 앞면·뒷면 중 한 면만 프린트할 수 있어요 (동시 인쇄 불가)</p>
+  <p class="note" id="note2">※ 가능하면 고해상도 이미지(가로 2000px 이상)를 올려 주세요</p>
   <div class="cvw">
     <canvas id="cv" tabindex="0" aria-label="티셔츠 디자인 캔버스. 이미지나 글자를 눌러 고르고, 끌어서 옮기고, 모서리를 끌어서 크기를 바꿉니다."></canvas>
     <div class="tools">
@@ -448,7 +449,7 @@ function load(file){
       let l=imgL();
       if(!l){l={t:'img',mult:false,rot:0};L.unshift(l)}
       l.img=im;l.file=file.name;l.ar=(im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:1;
-      fit(l,AREA[side],.85);S=L.indexOf(l);sync();render();toast('이미지를 올렸어요');
+      fit(l,AREA[side],.85);S=L.indexOf(l);sync();render();toast(im.naturalWidth&&im.naturalWidth<2000?'이미지를 올렸어요. 가로 '+im.naturalWidth+'px이라 인쇄하면 흐릿할 수 있어요':'이미지를 올렸어요');
     };
     im.onerror=()=>toast('이미지를 읽지 못했어요. 다른 파일로 해 보세요');
     im.src=r.result;
@@ -852,7 +853,7 @@ $('pinF').addEventListener('submit',async e=>{
 
 SHIRT.front.onload=SHIRT.back.onload=render;SHIRT.front.src='front.webp';SHIRT.back.src='back.webp';
 updName();sync();refresh();route();
-function fitNote(){const n=$('note');if(!n)return;let f=13;n.style.fontSize=f+'px';while(n.scrollWidth>n.clientWidth&&f>9){f-=.5;n.style.fontSize=f+'px'}}
+function fitNote(){let f=13;const ns=[$('note'),$('note2')];const set=v=>ns.forEach(n=>n.style.fontSize=v+'px');set(f);while(ns.some(n=>n.scrollWidth>n.clientWidth)&&f>9){f-=.5;set(f)}}
 window.addEventListener('resize',fitNote);fitNote();if(document.fonts)document.fonts.ready.then(fitNote);
 }
 </script>
