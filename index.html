@@ -79,7 +79,7 @@ nav small{font-size:12px;font-weight:800;background:var(--gold);color:var(--ink)
 .tabs{display:flex;gap:2px;background:var(--card);padding:3px;border-radius:999px;width:max-content}
 .tabs button{min-height:32px;padding:0 14px;border:0;border-radius:999px;background:none;font-weight:700;font-size:13px;cursor:pointer;color:var(--mute)}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
-.note{text-align:center;color:var(--mute);font-size:13px;margin:0 0 6px;white-space:nowrap;overflow:hidden}
+.note{text-align:center;color:var(--mute);font-size:13px;margin:10px 0 0;white-space:nowrap;overflow:hidden}
 .sbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
 .btn.sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:12px}
 .adjb{margin-top:6px;gap:6px}.adjb .chk{margin-left:auto}
@@ -123,12 +123,12 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 <main>
 <section id="make" class="wrap view" data-view="make">
 <div class="stage" id="stage" aria-label="티셔츠 미리보기">
-  <p class="note" id="note">※ 프린트는 앞면 또는 뒷면 중 한 곳만 가능해요 (앞·뒤 동시 인쇄 불가)</p>
   <canvas id="cv" tabindex="0" aria-label="티셔츠 디자인 캔버스. 이미지를 끌어서 옮기고, 모서리를 끌어서 크기를 바꿉니다. 방향키로도 옮길 수 있어요."></canvas>
   <div class="sbar">
-    <div class="row"><button class="btn main sm" id="upBtn">이미지 선택</button><button class="btn sm" id="delBtn" disabled>삭제</button></div>
+    <div class="row"><button class="btn main sm" id="upBtn">이미지 올리기</button><button class="btn sm" id="delBtn" disabled>삭제</button></div>
     <div class="tabs" role="group" aria-label="프린트 위치"><button id="tFront" aria-pressed="true">앞면</button><button id="tBack" aria-pressed="false">뒷면</button></div>
   </div>
+  <p class="note" id="note">※ 프린트는 앞면 또는 뒷면 중 한 곳만 가능해요 (앞·뒤 동시 인쇄 불가)</p>
   <input type="file" id="fileIn" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
   <p class="hint" id="hint" hidden></p><p class="fname" id="fname" hidden></p>
 </div>
@@ -418,7 +418,7 @@ function updName(){
 }
 for(const id of fields){$(id).addEventListener('input',updName);$(id).addEventListener('change',updName)}
 function ready(){
-  if(!D.img){toast('먼저 이미지를 첨부해 주세요');return false}
+  if(!D.img){toast('먼저 이미지를 올려 주세요');return false}
   const miss=fields.filter(id=>!clean($(id).value));
   if(miss.length){for(const id of miss)$(id).classList.add('bad');$(miss[0]).focus();toast('부서를 고르고 이름과 디자인 제목을 적어 주세요');return false}
   return true;
