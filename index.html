@@ -183,8 +183,9 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 </div>
 
 <div class="panel">
-  <div class="card off-ctl" id="txtCard">
-    <div class="ch"><h2>글자 넣기</h2><span class="bytes"><b id="bytes">0/50 byte</b> <small>(한글 2byte·영문 1byte)</small></span></div>
+  <div class="card fold" id="txtCard">
+    <button class="fh" type="button" aria-expanded="false"><h2>글자 넣기</h2><span class="bytes"><b id="bytes">0/50 byte</b> <small>(한글 2byte·영문 1byte)</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="fb off-ctl" id="txtBody">
     <label class="fld"><span>문구</span><input id="txt" placeholder="티셔츠에 넣을 문구" autocomplete="off"></label>
     <label class="fld"><span>폰트</span><select id="font"><optgroup label="한글 폰트"><option value="Black Han Sans" style="font-family:'Black Han Sans';font-weight:400">블랙한산스</option><option value="Do Hyeon" style="font-family:'Do Hyeon';font-weight:400">도현</option><option value="Jua" style="font-family:'Jua';font-weight:400">주아</option><option value="Noto Sans KR" style="font-family:'Noto Sans KR';font-weight:900">본고딕 굵게</option><option value="Gowun Dodum" style="font-family:'Gowun Dodum';font-weight:400">고운돋움</option><option value="Gowun Batang" style="font-family:'Gowun Batang';font-weight:700">고운바탕</option><option value="Nanum Myeongjo" style="font-family:'Nanum Myeongjo';font-weight:800">나눔명조</option><option value="Song Myung" style="font-family:'Song Myung';font-weight:400">송명</option><option value="Yeon Sung" style="font-family:'Yeon Sung';font-weight:400">연성</option><option value="Gugi" style="font-family:'Gugi';font-weight:400">구기</option><option value="Dongle" style="font-family:'Dongle';font-weight:700">동글</option><option value="Gaegu" style="font-family:'Gaegu';font-weight:700">개구</option><option value="Nanum Pen Script" style="font-family:'Nanum Pen Script';font-weight:400">나눔펜</option><option value="Hi Melody" style="font-family:'Hi Melody';font-weight:400">하이멜로디</option></optgroup><optgroup label="영문 폰트"><option value="Bebas Neue" style="font-family:'Bebas Neue';font-weight:400">Bebas Neue</option><option value="Anton" style="font-family:'Anton';font-weight:400">Anton</option><option value="Montserrat" style="font-family:'Montserrat';font-weight:900">Montserrat Black</option><option value="Bungee" style="font-family:'Bungee';font-weight:400">Bungee</option><option value="Righteous" style="font-family:'Righteous';font-weight:400">Righteous</option><option value="Playfair Display" style="font-family:'Playfair Display';font-weight:900">Playfair Display</option><option value="Abril Fatface" style="font-family:'Abril Fatface';font-weight:400">Abril Fatface</option><option value="Pacifico" style="font-family:'Pacifico';font-weight:400">Pacifico</option><option value="Lobster" style="font-family:'Lobster';font-weight:400">Lobster</option><option value="Caveat" style="font-family:'Caveat';font-weight:700">Caveat</option><option value="Permanent Marker" style="font-family:'Permanent Marker';font-weight:400">Permanent Marker</option></optgroup></select></label>
     <div class="fld"><span>색상</span><div class="cols" id="sws"><button class="sw" data-c="#1F1D1A" style="background:#1F1D1A" aria-label="검정"></button><button class="sw" data-c="#FFFFFF" style="background:#FFFFFF" aria-label="흰색"></button><button class="sw" data-c="#FFC83D" style="background:#FFC83D" aria-label="골드"></button><button class="sw" data-c="#E5484D" style="background:#E5484D" aria-label="빨강"></button><button class="sw" data-c="#1F3A93" style="background:#1F3A93" aria-label="남색"></button><button class="sw" data-c="#1F9D55" style="background:#1F9D55" aria-label="초록"></button><button class="sw" data-c="#8A5A00" style="background:#8A5A00" aria-label="갈색"></button><button class="sw" data-c="#9AA0A6" style="background:#9AA0A6" aria-label="회색"></button><label class="cpk" title="직접 고르기"><input type="color" id="col" value="#1F1D1A" aria-label="색상 직접 고르기"></label></div></div>
@@ -195,10 +196,12 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
       <div class="sl"><label for="fLs">자간</label><input type="range" id="fLs" min="-6" max="30" step="1" value="0"><output id="ofLs"></output><span></span></div>
     </div>
     <div class="fxf"><p class="small">모든 폰트는 상업적 이용이 가능한 오픈 라이선스(OFL)예요.</p><button class="rst" id="fxReset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>효과 초기화</button></div>
+    </div>
   </div>
 
-  <div class="card off-ctl" id="adj">
-    <h2 id="adjT">크기 · 위치 조절</h2>
+  <div class="card fold" id="adj">
+    <button class="fh" type="button" aria-expanded="false"><h2 id="adjT">크기 · 위치 조절</h2><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="fb off-ctl" id="adjBody">
     <div class="sl"><label for="sz">크기</label><input type="range" id="sz" min="20" max="560" step="1"><output id="oSz"></output></div>
     <div class="sl"><label for="px">좌우</label><input type="range" id="px" min="0" max="596" step="1"><output id="oPx"></output></div>
     <div class="sl"><label for="py">상하</label><input type="range" id="py" min="0" max="568" step="1"><output id="oPy"></output></div>
@@ -208,10 +211,11 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
       <button class="btn sm" id="fitBtn">기본 크기로</button>
       <label class="chk" id="multL" hidden><input type="checkbox" id="mult"> 흰 배경 지우기</label>
     </div>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>응모하기</h2>
+  <div class="card" id="subCard">
+    <div class="ch"><h2>응모하기</h2><span class="stp" id="infoSt">미입력</span></div>
     <div class="mine" id="mine" hidden><img id="mineImg" alt="내 응모작"><div><b id="mineTitle"></b><span id="mineNote"></span></div></div>
     <label class="fld"><span>부서명</span><select id="dept"><option value="">부서를 선택해 주세요</option><option>디자인실</option><option>콘텐츠제작실</option><option>books</option><option>academy</option><option>luxx</option><option>cook</option><option>IT</option><option>부암</option><option>학사</option><option>기타</option></select></label>
     <label class="fld"><span>응모자 이름</span><input id="who" placeholder="예: 홍길동" autocomplete="name"></label>
@@ -324,6 +328,54 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 footer{background:#EAE7E0;margin-top:20px}
 footer .in{padding-top:22px;padding-bottom:30px;color:var(--mute);font-size:14px}
 .lnk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;padding:6px;min-height:32px}
+
+.fh{all:unset;display:flex;align-items:center;gap:8px;width:100%;cursor:default;box-sizing:border-box}
+.fh h2{margin:0!important;flex:1}.fh .bytes{margin-left:auto}
+.chev{display:none;width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;flex:none}
+.fold .fb{margin-top:8px}
+.stp{font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:#FFE1E1;color:var(--red)}.stp.ok{background:#E3F4EA;color:#1F7A45}
+.bbar{display:none}
+@media(max-width:760px){
+ .fh{cursor:pointer;min-height:28px}.chev{display:block}.fold.open .chev{transform:rotate(180deg)}
+ .fold:not(.open) .fb{display:none}
+ .fh .bytes small{display:none}
+ body.mk .bbar{display:flex}
+ .bbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:10px;box-shadow:0 -4px 14px rgba(60,40,10,.08)}
+ .bbar span{flex:1;font-size:13px;color:var(--mute);font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .bbar .btn{min-height:44px;padding:0 18px;flex:none}
+ body.mk footer{padding-bottom:76px}
+ body.mk #toast{bottom:84px}
+ #subBtn{display:none}
+}
+.pass{width:min(360px,100%);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.3);animation:pin .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pin{0%{transform:translateY(30px) scale(.9);opacity:0}}
+.ps-h{display:flex;justify-content:space-between;background:#1E1E1C;color:#FFD84D;font-size:10.5px;font-weight:800;letter-spacing:2px;padding:8px 18px}
+.ps-b{padding:16px 18px 14px}.ps-k{margin:0;font-size:12px;font-weight:800;color:#1F7A45}
+.pass h3{margin:2px 0 12px;font-size:24px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.ps-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ps-g span,.ps-f span{display:block;font-size:10px;font-weight:800;letter-spacing:1px;color:#A8A397}.ps-g b{font-size:14px;overflow-wrap:anywhere}
+.ps-cut{border-top:2px dashed #E1DBCE;margin:0 14px;position:relative}
+.ps-cut::before,.ps-cut::after{content:'';position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:rgba(10,11,14,.75)}.ps-cut::before{left:-24px}.ps-cut::after{right:-24px}
+.ps-f{display:flex;align-items:center;gap:12px;padding:14px 18px}.ps-f>div{flex:1}.ps-f b{font-size:20px;font-weight:900;display:block}.ps-f small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+.ps-f img{width:84px!important;height:80px;flex:none;object-fit:cover;border-radius:12px!important;border:0!important;background:var(--stage)}
+.ps-x{display:block;width:calc(100% - 36px);margin:0 18px 18px;min-height:46px}
+.sheet{position:fixed;inset:0;background:rgba(10,11,14,.6);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.sh-in{position:relative;width:min(520px,100%);background:var(--bg);border-radius:22px 22px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));animation:sup .28s ease-out;max-height:94vh;overflow:auto}
+@keyframes sup{0%{transform:translateY(60px);opacity:.4}}
+@media(min-width:761px){.sheet{align-items:center}.sh-in{border-radius:22px;padding-bottom:16px}}
+.sh-grip{width:40px;height:5px;border-radius:9px;background:#D8D2C4;margin:0 auto 10px}
+.sh-iw{position:relative;background:var(--stage);border-radius:16px;overflow:hidden;transition:background .25s}
+.sh-iw.picked{background:#FFE9A8}
+.sh-iw img{display:block;width:100%;aspect-ratio:596/568;object-fit:contain}
+.sh-iw .sdb{width:32px;height:32px;font-size:15px}
+.sh-row{display:flex;align-items:center;gap:10px;margin:12px 2px 10px}.sh-row h3{margin:0;flex:1;font-size:19px;font-weight:900;overflow-wrap:anywhere}
+.sh-n{font-size:14px;color:var(--mute);font-weight:700;white-space:nowrap}
+.sh-act{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
+.sh-act .btn{min-height:50px;font-size:16px}
+.sh-prev,.sh-next{font-size:24px!important;padding:0}
+.sh-vote{background:var(--red);color:#fff;font-weight:800}.sh-vote.on{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}.sh-vote:disabled{opacity:.5}
+.sh-x{position:absolute;right:12px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:#EAE7E0;font-size:15px;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center;z-index:20}
 #toast.on{opacity:1}
 .modal{position:fixed;inset:0;background:rgba(10,11,14,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
@@ -336,6 +388,22 @@ footer .in{padding-top:22px;padding-bottom:30px;color:var(--mute);font-size:14px
 <footer><div class="wrap in">응모: 2027년 1월 22일(금)까지 · 투표: 1월 23일(토) ~ 1월 29일(금) · 같은 휴대폰·같은 브라우저로 접속해야 내 응모작과 투표가 이어져요. <button class="lnk" id="admBtn">관리자</button></div></footer>
 <div class="modal" id="pinM" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="box" style="max-width:380px"><h3 id="pT">관리자 PIN 입력</h3><form id="pinF"><label class="fld"><span>PIN 번호</span><input id="pinIn" inputmode="numeric" autocomplete="off" maxlength="12"></label><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="pinX">닫기</button><button class="btn main">확인</button></div></form></div></div>
 
+<div class="bbar" id="bbar"><span id="bbInfo">디자인을 시작해 보세요</span><button class="btn main" id="bbSub" type="button">응모작 제출</button></div>
+<div class="modal" id="passM" role="dialog" aria-modal="true" aria-labelledby="pT2"><div class="pass">
+  <div class="ps-h"><span>ENTRY PASS</span><span>SISA AIR · 50TH</span></div>
+  <div class="ps-b"><p class="ps-k">응모 완료</p><h3 id="pT2"></h3>
+    <div class="ps-g"><div><span>부서</span><b id="pDept"></b></div><div><span>응모자</span><b id="pWho"></b></div><div><span>프린트</span><b id="pSide"></b></div></div></div>
+  <div class="ps-cut"></div>
+  <div class="ps-f"><div><span>투표 시작</span><b>1.23 (토)</b><small>응모 마감 다음 날 모든 작품이 공개돼요</small></div><img id="pImg" alt=""></div>
+  <button class="btn main ps-x" id="pClose" type="button">확인</button>
+</div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sh-in">
+  <div class="sh-grip"></div>
+  <div class="sh-iw" id="shIw"><img id="shImg" alt=""><span class="sdb" id="shSide"></span><span class="rkb" id="shRk" hidden></span></div>
+  <div class="sh-row"><h3 id="shT"></h3><span class="sh-n" id="shN"></span></div>
+  <div class="sh-act"><button class="btn sh-prev" id="shPrev" type="button" aria-label="이전 작품">‹</button><button class="btn sh-vote" id="shVote" type="button"></button><button class="btn sh-next" id="shNext" type="button" aria-label="다음 작품">›</button></div>
+  <button class="sh-x" id="shX" type="button" aria-label="닫기">✕</button>
+</div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
   <div class="box">
@@ -435,10 +503,10 @@ const bytes=s=>{let n=0;for(const ch of s)n+=ch.charCodeAt(0)>127?2:1;return n};
 const usedBytes=skip=>L.reduce((n,l)=>l.t==='txt'&&l!==skip?n+bytes(l.text):n,0);
 function sync(){
   const l=L[S],isT=l&&l.t==='txt';
-  $('adj').classList.toggle('off-ctl',!l);
+  $('adjBody').classList.toggle('off-ctl',!l);
   $('delBtn').disabled=!l;
   $('upBtn').classList.toggle('on',!!(l&&l.t==='img'));$('txtBtn').classList.toggle('on',!!(l&&l.t==='txt'));
-  $('txtCard').classList.toggle('off-ctl',!isT);
+  $('txtBody').classList.toggle('off-ctl',!isT);
   if(l){
     const sz=l.t==='img'?l.w:l.size;
     $('sz').min=l.t==='img'?20:10;$('sz').max=l.t==='img'?560:220;
@@ -450,6 +518,7 @@ function sync(){
   if(isT){if(document.activeElement!==$('txt'))$('txt').value=l.text;$('font').value=l.font;$('col').value=l.color;markSw(l.color);
     for(const [id,k,u] of FX){$(id).value=l[k];$('o'+id).textContent=l[k]+u}$('sc').value=l.sc;$('shc').value=l.shc}
   $('bytes').textContent=usedBytes()+'/'+MAXB+' byte';
+  const ni=L.filter(x=>x.t==='img').length,nt=L.filter(x=>x.t==='txt').length;$('bbInfo').textContent=ni+nt?(ni?'이미지 '+ni:'')+(ni&&nt?' · ':'')+(nt?'글자 '+nt:''):'디자인을 시작해 보세요';
 }
 function setSide(s){
   side=s;
@@ -494,7 +563,7 @@ $('txtBtn').addEventListener('click',()=>{
   const n=L.filter(x=>x.t==='txt').length;if(n>1)l.cy=Math.min(AREA[side].y+AREA[side].h-20,l.cy+(n-1)*50);
   S=L.length-1;sync();render();loadFont(l);
   const t=$('txt');t.focus({preventScroll:true});t.select();
-  $('txtCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+  openFold('txtCard');$('txtCard').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 $('delBtn').addEventListener('click',()=>{const l=L[S];if(!l)return;L.splice(S,1);S=-1;sync();render();toast(l.t==='img'?'이미지를 지웠어요':'글자를 지웠어요')});
 $('cenBtn').addEventListener('click',()=>{const l=L[S];if(!l)return;const a=AREA[side];l.cx=a.x+a.w/2;l.cy=a.y+a.h/2;sync();render()});
@@ -572,12 +641,13 @@ function updName(){
   const p=fields.map(id=>clean($(id).value));
   $('fnPrev').textContent=(p[0]||'부서명')+'_'+(p[1]||'이름')+'_'+(p[2]||'디자인제목')+'.png';
   for(const id of fields)if($(id).value.trim())$(id).classList.remove('bad');
+  const ok=p.every(Boolean),st=$('infoSt');st.textContent=ok?'입력 완료':'미입력';st.classList.toggle('ok',ok);
 }
 for(const id of fields){$(id).addEventListener('input',updName);$(id).addEventListener('change',updName)}
 function ready(){
   if(!L.some(l=>l.t==='img'||l.text.trim())){toast('먼저 이미지나 글자를 넣어 주세요');return false}
   const miss=fields.filter(id=>!clean($(id).value));
-  if(miss.length){for(const id of miss)$(id).classList.add('bad');$(miss[0]).focus();toast('부서를 고르고 이름과 디자인 제목을 적어 주세요');return false}
+  if(miss.length){for(const id of miss)$(id).classList.add('bad');$('subCard').scrollIntoView({behavior:'smooth',block:'center'});$(miss[0]).focus({preventScroll:true});toast('부서를 고르고 이름과 디자인 제목을 적어 주세요');return false}
   return true;
 }
 function exportCanvas(){
@@ -645,6 +715,15 @@ $('saveBtn').addEventListener('click',()=>{
   const c=exportCanvas(),name=fileName();
   c.toBlob(b=>{if(b){download(name,b);toast('저장했어요 · '+name)}else toast('저장하지 못했어요')},'image/png');
 });
+function showPass(dept,who,ttl){
+  $('pT2').textContent=ttl;$('pDept').textContent=dept;$('pWho').textContent=who;$('pSide').textContent=NAME[side];
+  const e=entries.get(uid);$('pImg').src=e&&okImg(e.img)?e.img:entryImage();
+  $('passM').classList.add('on');$('pClose').focus();
+}
+$('pClose').addEventListener('click',()=>$('passM').classList.remove('on'));
+$('passM').addEventListener('click',e=>{if(e.target.id==='passM')$('passM').classList.remove('on')});
+function openFold(id){const f=$(id);f.classList.add('open');f.querySelector('.fh').setAttribute('aria-expanded','true')}
+for(const f of document.querySelectorAll('.fold'))f.querySelector('.fh').addEventListener('click',()=>{const o=!f.classList.contains('open');f.classList.toggle('open',o);f.querySelector('.fh').setAttribute('aria-expanded',o)});
 $('mClose').addEventListener('click',()=>$('modal').classList.remove('on'));
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classList.remove('on');$('pinM').classList.remove('on')}});
@@ -688,28 +767,30 @@ function head(){
 
 /* 제출 */
 let confirmUntil=0;
+function setSub(t,dis){$('subBtn').textContent=t;$('subBtn').disabled=!!dis;$('bbSub').disabled=!!dis}
+$('bbSub').addEventListener('click',()=>$('subBtn').click());
 function makeUI(){
   const ph=phase(),mine=uid&&entries.get(uid);
   $('mine').hidden=!mine;
   if(mine){$('mineImg').src=okImg(mine.img)?mine.img:'';$('mineTitle').textContent=mine.title||'(제목 없음)';$('mineNote').textContent='제출 완료 · '+NAME[mine.side==='back'?'back':'front']+' 프린트'}
   const can=live&&(ph==='submit'||isAdmin);
-  $('subBtn').disabled=!can;
-  $('subBtn').textContent=!live?'연결 중…':!can?'응모 기간이 끝났어요':mine?'응모작 다시 제출하기 (교체)':'응모작 제출하기';
+  setSub(!live?'연결 중…':!can?'응모 기간이 끝났어요':mine?'응모작 다시 제출하기 (교체)':'응모작 제출하기',!can);
+  $('bbSub').textContent=!live?'연결 중…':!can?'응모 마감':mine?'다시 제출':'응모작 제출';
   $('cancelBtn').hidden=!(mine&&can);
 }
 $('subBtn').addEventListener('click',async()=>{
   if(!live||!uid){toast('연결 중이에요. 잠시 후 다시 눌러 주세요');return}
   if(phase()!=='submit'&&!isAdmin){toast('응모 기간이 끝났어요');return}
   if(!ready())return;
-  if(entries.has(uid)&&Date.now()>confirmUntil){confirmUntil=Date.now()+5000;$('subBtn').textContent='한 번 더 누르면 기존 응모작이 바뀌어요';setTimeout(makeUI,5000);return}
+  if(entries.has(uid)&&Date.now()>confirmUntil){confirmUntil=Date.now()+5000;setSub('한 번 더 누르면 기존 응모작이 바뀌어요');$('bbSub').textContent='한 번 더 누르면 교체';toast('한 번 더 누르면 기존 응모작이 바뀌어요');setTimeout(makeUI,5000);return}
   confirmUntil=0;
   const [dept,who,ttl]=fields.map(id=>$(id).value.trim());
-  $('subBtn').disabled=true;$('subBtn').textContent='제출하는 중…';
+  setSub('제출하는 중…',true);$('bbSub').textContent='제출하는 중…';
   try{
     await db.doc('info/'+uid).set({dept,name:who,title:ttl,at:Date.now()});
     await db.doc('entries/'+uid).set({title:ttl,side,img:entryImage(),at:Date.now()});
     try{await saveArt()}catch(e){toast('인쇄용 원본 저장에 실패했어요. 다시 제출해 주세요')}
-    toast('응모작을 제출했어요! 투표는 1월 23일부터 시작돼요');
+    showPass(dept,who,ttl);
   }catch(e){werr(e)}
   makeUI();
 });
@@ -743,6 +824,7 @@ function voteUI(){
   for(const [id,el] of cards)if(!entries.has(id)){el.remove();cards.delete(id)}
   const at=id=>entries.get(id).at||0;
   const ids=[...entries.keys()].sort(vOrder==='pop'?(a,b)=>(c.get(b)||0)-(c.get(a)||0)||at(a)-at(b):(a,b)=>at(b)-at(a));
+  lastIds=ids;
   let prev=-1,rk=0;
   ids.forEach((id,i)=>{
     const e=entries.get(id),cnt=c.get(id)||0;let el=cards.get(id);
@@ -750,7 +832,7 @@ function voteUI(){
     if(!el){
       el=document.createElement('article');el.className='ent';
       el.innerHTML='<div class="iw"><img alt=""><span class="sdb"></span><span class="rkb" hidden></span><button class="hb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-2.3A4.6 4.6 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg></button></div><div class="b"><h3></h3><div class="meta"><span class="tagm" hidden>내 작품</span><span class="cnt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-2.3A4.6 4.6 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg><b class="ct">0</b>표</span></div></div>';
-      el.querySelector('img').addEventListener('click',()=>{const x=entries.get(id);if(x&&okImg(x.img))showModal(x.title||'응모작',x.img,false)});
+      el.querySelector('img').addEventListener('click',()=>openSheet(id));
       el.querySelector('.hb').addEventListener('click',e=>{e.stopPropagation();const hb=e.currentTarget;hb.classList.remove('pop');void hb.offsetWidth;hb.classList.add('pop');toggle(id)});
       cards.set(id,el);
     }
@@ -768,6 +850,30 @@ function voteUI(){
     b.setAttribute('aria-label',ph!=='vote'?(ph==='closed'?'투표 마감':'투표 전'):on?'투표 취소':'투표하기');
   });
 }
+let lastIds=[],shId=null;
+function openSheet(id){shId=id;$('sheet').classList.add('on');shUI();$('shVote').focus({preventScroll:true})}
+function closeSheet(){shId=null;$('sheet').classList.remove('on')}
+function shUI(){
+  if(!shId)return;const e=entries.get(shId);if(!e){closeSheet();return}
+  const {c}=tally(),cnt=c.get(shId)||0,ph=phase(),on=myPicks().includes(shId);
+  const im=$('shImg');if(im.dataset.s!==shId+e.at){im.src=okImg(e.img)?e.img:'';im.dataset.s=shId+e.at}im.alt=(e.title||'응모작')+' 디자인';
+  $('shT').textContent=e.title||'(제목 없음)';
+  const sd=$('shSide');sd.textContent=e.side==='back'?'뒤':'앞';
+  const sorted=[...entries.keys()].sort((a,b)=>(c.get(b)||0)-(c.get(a)||0));const rk=sorted.findIndex(x=>(c.get(x)||0)===cnt)+1;
+  $('shN').textContent='♥ '+cnt+'표'+(ph!=='submit'&&cnt>0?' · '+rk+'위':'');
+  const rb=$('shRk');rb.hidden=!(cnt>0&&rk<=3&&vOrder==='pop');rb.textContent=rk+'위';rb.className='rkb m'+rk;
+  $('shIw').classList.toggle('picked',on);
+  const v=$('shVote');v.classList.toggle('on',on);v.disabled=ph!=='vote';
+  v.textContent=ph==='vote'?(on?'♥ 투표 취소':'♥ 투표하기'):ph==='closed'?'투표가 끝났어요':'투표 전이에요';
+  const i=lastIds.indexOf(shId);$('shPrev').disabled=i<=0;$('shNext').disabled=i<0||i>=lastIds.length-1;
+}
+function shMove(d){const i=lastIds.indexOf(shId),n=lastIds[i+d];if(n){shId=n;shUI()}}
+$('shPrev').addEventListener('click',()=>shMove(-1));$('shNext').addEventListener('click',()=>shMove(1));
+$('shX').addEventListener('click',closeSheet);
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('shVote').addEventListener('click',()=>{if(shId)toggle(shId)});
+document.addEventListener('keydown',e=>{if(!shId)return;if(e.key==='Escape')closeSheet();if(e.key==='ArrowLeft')shMove(-1);if(e.key==='ArrowRight')shMove(1)});
+{let sx=null;const si=document.querySelector('.sh-in');si.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});si.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)shMove(dx<0?1:-1);sx=null},{passive:true})}
 async function toggle(id){
   if(phase()!=='vote'){toast('지금은 투표 기간이 아니에요');return}
   if(!uid){toast('연결 중이에요. 잠시 후 다시 눌러 주세요');return}
@@ -859,10 +965,12 @@ function route(){
   if(!['make','vote','admin'].includes(v)||(v==='admin'&&!isAdmin))v='make';
   for(const s of document.querySelectorAll('[data-view]'))s.hidden=s.dataset.view!==v;
   for(const a of document.querySelectorAll('nav a')){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  document.body.classList.toggle('mk',v==='make');
   if(v==='make'){render();fitNote()}
+  if(v!=='vote')closeSheet();
 }
 window.addEventListener('hashchange',route);
-function refresh(){head();makeUI();voteUI();adminUI()}
+function refresh(){head();makeUI();voteUI();shUI();adminUI()}
 
 function enterAdmin(){
   isAdmin=isOwner=true;
