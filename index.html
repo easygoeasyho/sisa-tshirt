@@ -14,7 +14,7 @@ html{scrollbar-gutter:stable;overflow-y:scroll}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-mark{background:linear-gradient(transparent 55%,var(--gold) 55%);color:inherit;padding:0 2px}
+mark{background:var(--gold);color:inherit;padding:.02em .14em;margin:0 .04em;border-radius:3px;box-shadow:inset -.14em 0 0 #F0A500;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 [hidden]{display:none!important}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -23,14 +23,7 @@ mark{background:linear-gradient(transparent 55%,var(--gold) 55%);color:inherit;p
 <body>
 
 <style>
-.hero{position:relative;height:clamp(230px,30vw,380px);background:#a9d8f2 url(hero.webp) center 22%/cover no-repeat;overflow:hidden}
-@media(max-width:760px){.hero{background-position:center bottom}}
-.sky{position:absolute;left:0;right:0;top:clamp(14px,2.4vw,28px);text-align:center}
-.sisa{margin:0;font-size:clamp(40px,5vw,58px);font-weight:900;letter-spacing:6px;line-height:1;color:var(--ink);text-shadow:3px 3px 0 var(--gold),-2px -2px 0 #FFF8E7,2px -2px 0 #FFF8E7,-2px 2px 0 #FFF8E7}
-.anniv{margin:6px 0 0;font-family:Caveat,cursive;font-size:clamp(20px,2.2vw,24px);color:var(--ink);text-shadow:2px 0 0 #FFF8E7,-2px 0 0 #FFF8E7,0 2px 0 #FFF8E7,0 -2px 0 #FFF8E7}
-.slg{margin:4px 0 0;font-family:Caveat,cursive;font-size:clamp(22px,2.6vw,30px);font-weight:700;transform:rotate(-3deg);color:var(--ink);text-shadow:2px 0 0 #FFF8E7,-2px 0 0 #FFF8E7,0 2px 0 #FFF8E7,0 -2px 0 #FFF8E7}
-.slg b{color:#E89B00}.slg i{font-style:normal;font-size:.6em;color:#E89B00;margin:0 6px;vertical-align:.3em}
-.tk{position:relative;margin-top:-46px;z-index:2;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(60,40,10,.16);display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden}
+.tk{position:relative;margin-top:20px;z-index:2;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(60,40,10,.16);display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden}
 .tk-h{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;background:#1E1E1C;color:#FFD84D;font-size:11px;font-weight:800;letter-spacing:2px;padding:8px 20px}
 .tk-b{padding:16px 22px 20px}
 .tk h1{margin:0;font-size:clamp(26px,3.6vw,36px);line-height:1.15;font-weight:900;letter-spacing:-.5px}
@@ -45,7 +38,6 @@ mark{background:linear-gradient(transparent 55%,var(--gold) 55%);color:inherit;p
 @media(max-width:760px){.tk{grid-template-columns:minmax(0,1fr)}.dues{border-left:0;border-top:2px dashed #E1DBCE;padding:12px}.due{flex:1;min-width:0}}
 </style>
 <header>
-  <div class="hero" role="img" aria-label="도쿠시마 해협 다리와 바다 풍경 일러스트"><div class="sky"><p class="sisa">SISA</p><p class="anniv">50th anniversary</p><p class="slg"><i>✦</i>Fifty of <b>Gold</b>, Fifty More <b>Bold</b><i>✦</i></p></div></div>
   <div class="wrap"><div class="tk">
     <div class="tk-h"><span>DESIGN CONTEST</span><span>SISA AIR · 50TH</span></div>
     <div class="tk-b">
