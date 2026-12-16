@@ -94,6 +94,11 @@ nav small{font-size:12px;font-weight:800;background:var(--gold);color:var(--ink)
 .ch{display:flex;justify-content:space-between;align-items:baseline}
 .bytes{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .cols{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fx{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.fx .sl{grid-template-columns:3.4em minmax(0,1fr) 3.4em 30px}
+.cpk2{width:26px;height:26px;border-radius:8px;overflow:hidden;border:1.5px solid #d8d2c4;position:relative;display:inline-block;justify-self:end}
+.cpk2 input{position:absolute;inset:-8px;width:44px;height:44px;border:0;padding:0;cursor:pointer}
+.hintx{font-size:11px;color:var(--mute);justify-self:end}
 .sw{width:28px;height:28px;border-radius:50%;border:1.5px solid #d8d2c4;cursor:pointer;padding:0}
 .sw[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:2px}
 .cpk{width:28px;height:28px;border-radius:50%;overflow:hidden;border:1.5px dashed #b9b2a3;display:inline-block;position:relative;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
@@ -159,6 +164,13 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
     <label class="fld"><span>문구</span><input id="txt" placeholder="티셔츠에 넣을 문구" autocomplete="off"></label>
     <label class="fld"><span>폰트</span><select id="font"><optgroup label="한글 폰트"><option value="Black Han Sans" style="font-family:'Black Han Sans';font-weight:400">블랙한산스</option><option value="Do Hyeon" style="font-family:'Do Hyeon';font-weight:400">도현</option><option value="Jua" style="font-family:'Jua';font-weight:400">주아</option><option value="Noto Sans KR" style="font-family:'Noto Sans KR';font-weight:900">본고딕 굵게</option><option value="Gowun Dodum" style="font-family:'Gowun Dodum';font-weight:400">고운돋움</option><option value="Gowun Batang" style="font-family:'Gowun Batang';font-weight:700">고운바탕</option><option value="Nanum Myeongjo" style="font-family:'Nanum Myeongjo';font-weight:800">나눔명조</option><option value="Song Myung" style="font-family:'Song Myung';font-weight:400">송명</option><option value="Yeon Sung" style="font-family:'Yeon Sung';font-weight:400">연성</option><option value="Gugi" style="font-family:'Gugi';font-weight:400">구기</option><option value="Dongle" style="font-family:'Dongle';font-weight:700">동글</option><option value="Gaegu" style="font-family:'Gaegu';font-weight:700">개구</option><option value="Nanum Pen Script" style="font-family:'Nanum Pen Script';font-weight:400">나눔펜</option><option value="Hi Melody" style="font-family:'Hi Melody';font-weight:400">하이멜로디</option></optgroup><optgroup label="영문 폰트"><option value="Bebas Neue" style="font-family:'Bebas Neue';font-weight:400">Bebas Neue</option><option value="Anton" style="font-family:'Anton';font-weight:400">Anton</option><option value="Montserrat" style="font-family:'Montserrat';font-weight:900">Montserrat Black</option><option value="Bungee" style="font-family:'Bungee';font-weight:400">Bungee</option><option value="Righteous" style="font-family:'Righteous';font-weight:400">Righteous</option><option value="Playfair Display" style="font-family:'Playfair Display';font-weight:900">Playfair Display</option><option value="Abril Fatface" style="font-family:'Abril Fatface';font-weight:400">Abril Fatface</option><option value="Pacifico" style="font-family:'Pacifico';font-weight:400">Pacifico</option><option value="Lobster" style="font-family:'Lobster';font-weight:400">Lobster</option><option value="Caveat" style="font-family:'Caveat';font-weight:700">Caveat</option><option value="Permanent Marker" style="font-family:'Permanent Marker';font-weight:400">Permanent Marker</option></optgroup></select></label>
     <div class="fld"><span>색상</span><div class="cols" id="sws"><button class="sw" data-c="#1F1D1A" style="background:#1F1D1A" aria-label="검정"></button><button class="sw" data-c="#FFFFFF" style="background:#FFFFFF" aria-label="흰색"></button><button class="sw" data-c="#FFC83D" style="background:#FFC83D" aria-label="골드"></button><button class="sw" data-c="#E5484D" style="background:#E5484D" aria-label="빨강"></button><button class="sw" data-c="#1F3A93" style="background:#1F3A93" aria-label="남색"></button><button class="sw" data-c="#1F9D55" style="background:#1F9D55" aria-label="초록"></button><button class="sw" data-c="#8A5A00" style="background:#8A5A00" aria-label="갈색"></button><button class="sw" data-c="#9AA0A6" style="background:#9AA0A6" aria-label="회색"></button><label class="cpk" title="직접 고르기"><input type="color" id="col" value="#1F1D1A" aria-label="색상 직접 고르기"></label></div></div>
+    <div class="fx">
+      <div class="sl"><label for="fSw">테두리</label><input type="range" id="fSw" min="0" max="10" step="0.5" value="0"><output id="ofSw"></output><label class="cpk2" title="테두리 색"><input type="color" id="sc" value="#FFFFFF" aria-label="테두리 색"></label></div>
+      <div class="sl"><label for="fSh">그림자</label><input type="range" id="fSh" min="0" max="12" step="0.5" value="0"><output id="ofSh"></output><label class="cpk2" title="그림자 색"><input type="color" id="shc" value="#FFC83D" aria-label="그림자 색"></label></div>
+      <div class="sl"><label for="fArc" title="오른쪽으로 밀면 ∩, 왼쪽으로 밀면 ∪ 모양">곡선</label><input type="range" id="fArc" min="-240" max="240" step="5" value="0"><output id="ofArc"></output><span></span></div>
+      <div class="sl"><label for="fLs">자간</label><input type="range" id="fLs" min="-6" max="30" step="1" value="0"><output id="ofLs"></output><span></span></div>
+      <div style="text-align:right"><button class="lnk" id="fxReset" type="button">효과 초기화</button></div>
+    </div>
     <p class="small" style="margin-top:4px">‘글자’ 버튼으로 추가하고, 티셔츠 위 글자를 눌러 수정해요. 한글 2byte·영문 1byte, 모두 합쳐 50byte까지예요. 모든 폰트는 상업적 이용이 가능한 오픈 라이선스(OFL)예요.</p>
   </div>
 
@@ -327,17 +339,39 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clear
 /* ---------- 편집기 ---------- */
 const layer=document.createElement('canvas'),lx=layer.getContext('2d');
 const mctx=document.createElement('canvas').getContext('2d');
+function lay(l){
+  mctx.font=fontCss(l,l.size);
+  const chs=[...(l.text||' ')],ws=chs.map(ch=>mctx.measureText(ch).width),ls=l.ls||0;
+  const tot=ws.reduce((a,b)=>a+b,0)+ls*(chs.length-1);
+  const sweep=(l.arc||0)*Math.PI/180,gl=[];let x=-tot/2;
+  chs.forEach((ch,i)=>{
+    const m=x+ws[i]/2;x+=ws[i]+ls;
+    if(Math.abs(sweep)<.01){gl.push({ch,x:m,y:0,r:0});return}
+    const R=tot/Math.abs(sweep),th=m/R;
+    if(sweep>0)gl.push({ch,x:R*Math.sin(th),y:R-R*Math.cos(th),r:th});
+    else gl.push({ch,x:R*Math.sin(th),y:-(R-R*Math.cos(th)),r:-th});
+  });
+  const pad=l.size*.62+(l.sw||0)+(l.sh||0)/2;
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const g of gl){x0=Math.min(x0,g.x-pad);x1=Math.max(x1,g.x+pad);y0=Math.min(y0,g.y-pad);y1=Math.max(y1,g.y+pad)}
+  const cx=(x0+x1)/2,cy=(y0+y1)/2;for(const g of gl){g.x-=cx;g.y-=cy}
+  return{gl,w:Math.max(10,x1-x0),h:y1-y0};
+}
 function geo(l){
   if(l.t==='img')return{w:l.w,h:l.w/l.ar};
-  mctx.font=fontCss(l,l.size);
-  const w=Math.max(10,mctx.measureText(l.text||' ').width);
-  return{w,h:l.size*1.25};
+  const r=lay(l);return{w:r.w,h:r.h};
 }
 function fontCss(l,sz){const f=FONTS.find(x=>x.f===l.font)||FONTS[0];return f.w+' '+sz+'px "'+f.f+'", sans-serif'}
 function drawLayer(c,l){
   c.save();c.translate(l.cx,l.cy);c.rotate(l.rot*Math.PI/180);
   if(l.t==='img'){const h=l.w/l.ar;c.drawImage(l.img,-l.w/2,-h/2,l.w,h)}
-  else{c.font=fontCss(l,l.size);c.textAlign='center';c.textBaseline='middle';c.fillStyle=l.color;c.fillText(l.text,0,l.size*.04)}
+  else{
+    const {gl}=lay(l);c.font=fontCss(l,l.size);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.miterLimit=2;
+    const pass=(fn,dx,dy)=>{for(const g of gl){c.save();c.translate(g.x+dx,g.y+dy+l.size*.04);c.rotate(g.r);fn(g.ch);c.restore()}};
+    if(l.sh>0){c.fillStyle=l.shc;pass(ch=>c.fillText(ch,0,0),l.sh,l.sh);if(l.sw>0){c.strokeStyle=l.shc;c.lineWidth=l.sw*2;pass(ch=>c.strokeText(ch,0,0),l.sh,l.sh)}}
+    if(l.sw>0){c.strokeStyle=l.sc;c.lineWidth=l.sw*2;pass(ch=>c.strokeText(ch,0,0),0,0)}
+    c.fillStyle=l.color;pass(ch=>c.fillText(ch,0,0),0,0);
+  }
   c.restore();
 }
 function drawShirt(c,sd,sc){
@@ -382,7 +416,8 @@ function sync(){
   }else for(const id of ['oSz','oPx','oPy','oRt'])$(id).textContent='';
   $('adjT').textContent=!l?'크기 · 위치 조절':l.t==='img'?'이미지 크기 · 위치':'글자 크기 · 위치';
   $('mult').checked=!!(l&&l.mult);$('multL').hidden=!(l&&l.t==='img');
-  if(isT){if(document.activeElement!==$('txt'))$('txt').value=l.text;$('font').value=l.font;$('col').value=l.color;markSw(l.color)}
+  if(isT){if(document.activeElement!==$('txt'))$('txt').value=l.text;$('font').value=l.font;$('col').value=l.color;markSw(l.color);
+    for(const [id,k,u] of FX){$(id).value=l[k];$('o'+id).textContent=l[k]+u}$('sc').value=l.sc;$('shc').value=l.shc}
   $('bytes').textContent=usedBytes()+'/'+MAXB+' byte';
 }
 function setSide(s){
@@ -423,7 +458,7 @@ $('txtBtn').addEventListener('click',()=>{
   const def='텍스트';
   if(usedBytes()+bytes(def)>MAXB){toast('글자는 모두 합쳐 '+MAXB+'byte까지 넣을 수 있어요');return}
   const prev=L[S]&&L[S].t==='txt'?L[S]:null;
-  const l={t:'txt',text:def,font:prev?prev.font:'Black Han Sans',color:prev?prev.color:'#1F1D1A',rot:0,size:40};
+  const l=Object.assign({t:'txt',text:def,font:'Black Han Sans',color:'#1F1D1A',rot:0,size:40,sw:0,sc:'#FFFFFF',sh:0,shc:'#FFC83D',arc:0,ls:0},prev?{font:prev.font,color:prev.color,sw:prev.sw,sc:prev.sc,sh:prev.sh,shc:prev.shc,ls:prev.ls}:{});
   L.push(l);fit(l,AREA[side],.8);
   const n=L.filter(x=>x.t==='txt').length;if(n>1)l.cy=Math.min(AREA[side].y+AREA[side].h-20,l.cy+(n-1)*50);
   S=L.length-1;sync();render();loadFont(l);
@@ -444,6 +479,11 @@ $('txt').addEventListener('input',e=>{
   l.text=v;autoFit(l);sync();render();loadFont(l);
 });
 $('font').addEventListener('change',e=>{const l=L[S];if(!l||l.t!=='txt')return;l.font=e.target.value;render();loadFont(l)});
+const FX=[['fSw','sw','px'],['fSh','sh','px'],['fArc','arc','°'],['fLs','ls','px']];
+for(const [id,k] of FX)$(id).addEventListener('input',e=>{const l=L[S];if(!l||l.t!=='txt')return;l[k]=+e.target.value;if(k==='ls'||k==='arc')autoFit(l);sync();render()});
+$('sc').addEventListener('input',e=>{const l=L[S];if(!l||l.t!=='txt')return;l.sc=e.target.value;if(!l.sw){l.sw=3}sync();render()});
+$('shc').addEventListener('input',e=>{const l=L[S];if(!l||l.t!=='txt')return;l.shc=e.target.value;if(!l.sh){l.sh=4}sync();render()});
+$('fxReset').addEventListener('click',()=>{const l=L[S];if(!l||l.t!=='txt')return;Object.assign(l,{sw:0,sh:0,arc:0,ls:0});sync();render()});
 function setColor(c){const l=L[S];if(!l||l.t!=='txt')return;l.color=c;$('col').value=c;markSw(c);render()}
 function markSw(c){for(const b of document.querySelectorAll('.sw'))b.setAttribute('aria-pressed',b.dataset.c.toLowerCase()===String(c).toLowerCase())}
 $('col').addEventListener('input',e=>setColor(e.target.value));
