@@ -219,30 +219,37 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 .vhead h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.2;font-weight:900;letter-spacing:-.5px}
 .vhead p{margin:4px 0 0;color:var(--mute)}
 .vhead p.rule{color:var(--red);font-weight:800;font-size:17px;margin-top:6px}
-.left{display:flex;gap:6px;align-items:center;font-weight:800}
-.left i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);display:inline-block;background:#fff}
-.left i.on{background:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.ent{background:var(--card);border:2px solid transparent;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.ent.picked{border-color:var(--ink);box-shadow:4px 4px 0 var(--gold)}
-.ent img{display:block;width:100%;aspect-ratio:596/568;object-fit:cover;background:var(--stage);cursor:zoom-in}
-.ent .b{padding:12px 14px 14px;display:grid;gap:8px;flex:1}
-.ent h3{margin:0;font-size:16px;font-weight:800;overflow-wrap:anywhere}
-.ent .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
-.ent .meta b{color:var(--ink)}
-.tagm{justify-self:start;font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:1px 8px}
-.vbtn{min-height:46px;border-radius:14px;border:0;background:var(--ink);color:#fff;font-weight:800;cursor:pointer}
-.vbtn.on{background:var(--gold);color:var(--ink)}
-.vbtn:disabled{opacity:.4;cursor:not-allowed}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ent{border-radius:14px}.ent .b{padding:8px 10px 10px;gap:6px}.ent h3{font-size:14px;line-height:1.3}.ent .meta{font-size:11.5px}.vbtn{min-height:38px;font-size:13px;border-radius:11px}.vhead h2{font-size:21px}.vhead p{font-size:12.5px}.vhead p.rule{font-size:15px}.left{font-size:14px}.left i{width:15px;height:15px}
+.tk3{display:inline-flex;align-items:center;gap:4px;margin-left:6px;background:var(--red);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;vertical-align:1px;white-space:nowrap}
+.tk3.zero{background:#B9B2A3}
+.flt{display:flex;background:#fff;border-radius:999px;padding:3px;gap:2px}
+.flt button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--mute);cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.ent{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.iw{position:relative;background:var(--stage);transition:background .25s}
+.ent.picked .iw{background:#FFE9A8}
+.ent img{display:block;width:100%;aspect-ratio:596/568;object-fit:cover;cursor:zoom-in;background:transparent}
+.sdb{position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:9px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 1px 4px rgba(60,40,10,.12)}
+.rkb{position:absolute;right:8px;top:8px;background:var(--ink);color:var(--gold);font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+.hb{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(60,40,10,.18);transition:background .2s,transform .15s}
+.hb svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.ent.picked .hb{background:var(--red)}.ent.picked .hb svg{fill:#fff;stroke:#fff}
+.hb:active{transform:scale(.9)}.hb:disabled{opacity:.55;cursor:not-allowed}
+.hb.pop{animation:hpop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes hpop{40%{transform:scale(1.25)}}
+.ent .b{padding:10px 12px 12px;display:flex;align-items:center;gap:8px;flex:1}.ent .b h3{flex:1;min-width:0}.ent .meta{flex:none}
+.ent h3{margin:0;font-size:15px;font-weight:800;overflow-wrap:anywhere;line-height:1.35}
+.ent .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.cnt{display:inline-flex;align-items:center;gap:3px;margin-left:auto}.cnt svg{width:13px;height:13px;fill:var(--red)}.cnt b{color:var(--ink)}
+.tagm{font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:1px 8px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ent{border-radius:14px}.ent .b{padding:8px 10px 10px;gap:6px}.ent h3{font-size:14px;line-height:1.3}.ent .meta{font-size:11.5px}.hb{width:38px;height:38px;right:6px;bottom:6px}.hb svg{width:19px;height:19px}.sdb{width:24px;height:24px;font-size:12px;left:6px;top:6px;border-radius:8px}.rkb{font-size:11px;padding:2px 8px;right:6px;top:6px}.flt button{min-height:30px;font-size:13px;padding:0 12px}.vhead h2{font-size:21px}.vhead p{font-size:12.5px}.vhead p.rule{font-size:15px}.tk3{font-size:12px}
 .rr{grid-template-columns:2.2em 56px minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:14px}.rr .n{font-size:20px}.rr img{width:56px;height:54px}.rr h3{font-size:14px;margin-bottom:4px}.stat b{font-size:20px}}
 .empty{background:var(--card);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute)}
 .empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
 </style>
 <section id="vote" class="wrap view" data-view="vote" hidden>
   <div class="vhead">
-    <div><h2>마음에 드는 디자인에 <mark>투표</mark>해 주세요</h2><p class="rule">투표는 1인당 3표까지만 할 수 있어요.</p><p>서로 다른 작품에 1표씩 · 내 작품에도 투표할 수 있어요 · 마감 전까지 바꿀 수 있어요</p></div>
-    <div class="left" id="left"></div>
+    <div><h2>마음에 드는 디자인에 <mark>투표</mark>해 주세요</h2><p class="rule">투표는 1인당 3표까지만 할 수 있어요. <span class="tk3" id="left" hidden></span></p><p>하트를 눌러 투표해요 · 서로 다른 작품에 1표씩 · 마감 전까지 바꿀 수 있어요</p></div>
+    <div class="flt" role="group" aria-label="정렬"><button data-o="new" aria-pressed="true">최신순</button><button data-o="pop" aria-pressed="false">인기순</button></div>
   </div>
   <div id="vMsg"></div>
   <div class="grid" id="vGrid"></div>
@@ -607,9 +614,11 @@ async function loadArt(id){
   return s.startsWith('data:image/png;base64,')?s:null;
 }
 function entryImage(){
-  const sc=1.2,c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);
-  const x=c.getContext('2d');x.fillStyle='#E7E1D4';x.fillRect(0,0,c.width,c.height);
-  x.save();x.scale(sc,sc);drawShirt(x,side,sc);x.restore();
+  const mk=(sc,bg)=>{const c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);const x=c.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,c.width,c.height)}x.save();x.scale(sc,sc);drawShirt(x,side,sc);x.restore();return c};
+  let c=mk(1.2);
+  for(const q of [.86,.74,.6]){const u=c.toDataURL('image/webp',q);if(u.startsWith('data:image/webp')&&u.length<300000)return u}
+  for(const sc of [1,.8]){const u=mk(sc).toDataURL('image/png');if(u.length<300000)return u}
+  c=mk(1.2,'#E7E1D4');
   for(const q of [.86,.76,.64,.5]){const u=c.toDataURL('image/jpeg',q);if(u.length<220000)return u}
   return c.toDataURL('image/jpeg',.4);
 }
@@ -635,7 +644,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classLis
 const FB={apiKey:"AIzaSyCgCzxxFHwL_5jqfivK0yefXKYHOvlur3Q",authDomain:"sisa-50th.firebaseapp.com",projectId:"sisa-50th",storageBucket:"sisa-50th.firebasestorage.app",messagingSenderId:"382798627114",appId:"1:382798627114:web:63649b3d8580a7c60c5e53"};
 let db=null,uid=null,isAdmin=false,isOwner=false,live=false,mode='auto',infoOff=null;
 let entries=new Map(),votes=new Map(),infos=new Map(),loaded=false,vBusy=false;
-const okImg=s=>typeof s==='string'&&s.startsWith('data:image/jpeg;base64,');
+const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(s);
 function phase(){if(mode==='submit'||mode==='vote'||mode==='closed')return mode;const t=Date.now();return t<SUBMIT_END?'submit':t<VOTE_END?'vote':'closed'}
 function werr(e){
   const c=e&&e.code;
@@ -704,10 +713,12 @@ $('cancelBtn').addEventListener('click',async()=>{
 
 /* 투표 */
 const cards=new Map();
+let vOrder='new';
+for(const b of document.querySelectorAll('.flt button'))b.addEventListener('click',()=>{vOrder=b.dataset.o;for(const x of document.querySelectorAll('.flt button'))x.setAttribute('aria-pressed',x===b);voteUI()});
 function voteUI(){
-  const ph=phase(),{c}=tally(),mp=myPicks(),n=entries.size;
+  const ph=phase(),{c}=tally(),mp=myPicks(),n=entries.size,left=MAX_VOTES-mp.length;
   $('nCount').hidden=!n;$('nCount').textContent=n;
-  $('left').innerHTML=live&&ph==='vote'?'남은 표 '+Array.from({length:MAX_VOTES},(_,i)=>'<i class="'+(i<MAX_VOTES-mp.length?'on':'')+'"></i>').join('')+' <span>'+(MAX_VOTES-mp.length)+'/'+MAX_VOTES+'</span>':'';
+  const lf=$('left');lf.hidden=!(live&&ph==='vote');lf.textContent='남은 투표권 '+left+'/'+MAX_VOTES;lf.classList.toggle('zero',left===0);
   const msg=$('vMsg');
   let m='';
   if(!live)m=loaded?'':'<div class="empty"><b>불러오는 중…</b>잠시만 기다려 주세요.</div>';
@@ -715,30 +726,34 @@ function voteUI(){
   else if(!n)m='<div class="empty"><b>아직 응모작이 없어요</b>첫 번째 응모작을 기다리고 있어요.</div>';
   msg.innerHTML=m;
   const grid=$('vGrid'),show=live&&(ph!=='submit'||isAdmin);
-  grid.hidden=!show;if(!show)return;
+  grid.hidden=!show;document.querySelector('.flt').hidden=!show;if(!show)return;
   for(const [id,el] of cards)if(!entries.has(id)){el.remove();cards.delete(id)}
-  const ids=[...entries.keys()].sort((a,b)=>hash(uid+a)-hash(uid+b));
-  for(const id of ids){
-    const e=entries.get(id);let el=cards.get(id);
+  const at=id=>entries.get(id).at||0;
+  const ids=[...entries.keys()].sort(vOrder==='pop'?(a,b)=>(c.get(b)||0)-(c.get(a)||0)||at(a)-at(b):(a,b)=>at(b)-at(a));
+  let prev=-1,rk=0;
+  ids.forEach((id,i)=>{
+    const e=entries.get(id),cnt=c.get(id)||0;let el=cards.get(id);
+    if(cnt!==prev){rk=i+1;prev=cnt}
     if(!el){
       el=document.createElement('article');el.className='ent';
-      el.innerHTML='<img alt=""><div class="b"><span class="tagm" hidden>내 작품</span><h3></h3><div class="meta"><span class="sd"></span><span><b class="ct">0</b>표</span></div><button class="vbtn"></button></div>';
+      el.innerHTML='<div class="iw"><img alt=""><span class="sdb"></span><span class="rkb" hidden></span><button class="hb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-2.3A4.6 4.6 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg></button></div><div class="b"><h3></h3><div class="meta"><span class="tagm" hidden>내 작품</span><span class="cnt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-2.3A4.6 4.6 0 0 1 21 11c-2 4.6-9 9-9 9z"/></svg><b class="ct">0</b>표</span></div></div>';
       el.querySelector('img').addEventListener('click',()=>{const x=entries.get(id);if(x&&okImg(x.img))showModal(x.title||'응모작',x.img,false)});
-      el.querySelector('.vbtn').addEventListener('click',()=>toggle(id));
+      el.querySelector('.hb').addEventListener('click',e=>{e.stopPropagation();const hb=e.currentTarget;hb.classList.remove('pop');void hb.offsetWidth;hb.classList.add('pop');toggle(id)});
       cards.set(id,el);
     }
     grid.appendChild(el);
     const im=el.querySelector('img');const src=okImg(e.img)?e.img:'';if(im.dataset.s!==String(e.at)){im.src=src;im.dataset.s=String(e.at)}
     im.alt=(e.title||'응모작')+' 디자인';
     el.querySelector('h3').textContent=e.title||'(제목 없음)';
-    el.querySelector('.sd').textContent=(e.side==='back'?'뒷면':'앞면')+' 프린트';
-    el.querySelector('.ct').textContent=c.get(id)||0;
+    const sd=el.querySelector('.sdb');sd.textContent=e.side==='back'?'뒤':'앞';sd.title=(e.side==='back'?'뒷면':'앞면')+' 프린트';
+    const rb=el.querySelector('.rkb');rb.hidden=!(vOrder==='pop'&&cnt>0);rb.textContent=rk+'위';
+    el.querySelector('.ct').textContent=cnt;
     el.querySelector('.tagm').hidden=id!==uid;
-    const on=mp.includes(id),b=el.querySelector('.vbtn');
-    el.classList.toggle('picked',on);b.classList.toggle('on',on);
-    b.textContent=ph!=='vote'?(ph==='closed'?'투표 마감':'투표 전'):on?'✓ 투표함 (취소)':'투표하기';
-    b.disabled=ph!=='vote';
-  }
+    const on=mp.includes(id),b=el.querySelector('.hb');
+    el.classList.toggle('picked',on);
+    b.disabled=ph!=='vote';b.setAttribute('aria-pressed',on);
+    b.setAttribute('aria-label',ph!=='vote'?(ph==='closed'?'투표 마감':'투표 전'):on?'투표 취소':'투표하기');
+  });
 }
 async function toggle(id){
   if(phase()!=='vote'){toast('지금은 투표 기간이 아니에요');return}
