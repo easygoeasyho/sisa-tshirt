@@ -247,7 +247,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 </style>
 <section id="vote" class="wrap view" data-view="vote" hidden>
   <div class="vhead">
-    <div><h2>마음에 드는 디자인에 <mark>투표</mark>해 주세요</h2><p class="rule">투표는 1인당 3표까지만 할 수 있어요. <span class="tk3" id="left" hidden></span></p><p>하트를 눌러 투표해요 · 서로 다른 작품에 1표씩 · 마감 전까지 바꿀 수 있어요</p></div>
+    <div><h2 id="vT">마음에 드는 디자인에 <mark>투표</mark>해 주세요</h2><p class="rule" id="vR">투표는 1인당 3표까지만 할 수 있어요. <span class="tk3" id="left" hidden></span></p><p id="vS">하트를 눌러 투표해요 · 서로 다른 작품에 1표씩 · 마감 전까지 바꿀 수 있어요</p></div>
     <div class="flt" role="group" aria-label="정렬"><button data-o="new" aria-pressed="true">최신순</button><button data-o="pop" aria-pressed="false">인기순</button></div>
   </div>
   <div id="vMsg"></div>
@@ -706,16 +706,20 @@ $('cancelBtn').addEventListener('click',async()=>{
 
 /* 투표 */
 const cards=new Map();
-let vOrder='new';
-for(const b of document.querySelectorAll('.flt button'))b.addEventListener('click',()=>{vOrder=b.dataset.o;for(const x of document.querySelectorAll('.flt button'))x.setAttribute('aria-pressed',x===b);voteUI()});
+let vOrder='new',vPicked=false;
+for(const b of document.querySelectorAll('.flt button'))b.addEventListener('click',()=>{vOrder=b.dataset.o;vPicked=true;for(const x of document.querySelectorAll('.flt button'))x.setAttribute('aria-pressed',x===b);voteUI()});
 function voteUI(){
   const ph=phase(),{c}=tally(),mp=myPicks(),n=entries.size,left=MAX_VOTES-mp.length;
-  $('nCount').hidden=!n;$('nCount').textContent=n;
+  $('nCount').hidden=!n||ph==='submit';$('nCount').textContent=n;
+  const T={submit:['응모작 <mark>투표</mark>는 1월 23일부터','응모 기간에는 작품이 공개되지 않아요'],vote:['마음에 드는 디자인에 <mark>투표</mark>해 주세요','하트를 눌러 투표해요 · 서로 다른 작품에 1표씩 · 마감 전까지 바꿀 수 있어요'],closed:['투표 <mark>결과</mark>','투표가 끝났어요. 득표가 많은 순서로 보여드려요']}[ph];
+  if($('vT').dataset.p!==ph){$('vT').innerHTML=T[0];$('vS').textContent=T[1];$('vT').dataset.p=ph}
+  $('vR').hidden=ph!=='vote';
+  if(ph==='closed'&&!vPicked&&vOrder!=='pop'){vOrder='pop';for(const x of document.querySelectorAll('.flt button'))x.setAttribute('aria-pressed',x.dataset.o==='pop')}
   const lf=$('left');lf.hidden=!(live&&ph==='vote');lf.textContent='남은 투표권 '+left+'/'+MAX_VOTES;lf.classList.toggle('zero',left===0);
   const msg=$('vMsg');
   let m='';
   if(!live)m=loaded?'':'<div class="empty"><b>불러오는 중…</b>잠시만 기다려 주세요.</div>';
-  else if(ph==='submit'&&!isAdmin)m='<div class="empty"><b>투표는 1월 23일(토)에 시작해요</b>지금까지 '+n+'개 작품이 응모됐어요. 응모 기간에는 작품이 공개되지 않아요.</div>';
+  else if(ph==='submit'&&!isAdmin)m='<div class="empty"><b>지금까지 '+n+'개 작품이 응모됐어요</b>응모 마감(1월 22일) 다음 날, 모든 작품이 한꺼번에 공개돼요.</div>';
   else if(!n)m='<div class="empty"><b>아직 응모작이 없어요</b>첫 번째 응모작을 기다리고 있어요.</div>';
   msg.innerHTML=m;
   const grid=$('vGrid'),show=live&&(ph!=='submit'||isAdmin);
