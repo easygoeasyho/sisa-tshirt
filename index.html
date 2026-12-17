@@ -58,6 +58,7 @@ mark{color:inherit;padding:0 .14em;margin:0 .04em;border-radius:0;background:lin
   <div class="wrap"><div class="tk">
     <div class="tk-h"><span>DESIGN CONTEST</span><span>SISA AIR · 50TH</span></div>
     <div class="tk-b">
+      <button class="gear" id="admBtn" type="button" aria-label="관리자" title="관리자"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <h1>단체티 디자인 <mark>공모</mark></h1>
       <p class="lead">50주년과 도쿠시마·고베 워크샵을 기념해 단체티를 맞추려고 해요. 티셔츠에 들어갈 디자인을 전 직원에게 공모합니다. AI를 활용해도 좋고, 각자의 방식으로 만든 디자인도 좋아요. 자유롭게 디자인해서 제출해 주세요!</p>
     </div>
@@ -74,20 +75,23 @@ nav .in{display:flex;gap:4px;overflow-x:auto;padding-top:8px;align-items:flex-en
 nav a{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 22px;border-radius:12px 12px 0 0;background:#E4DFD4;color:var(--mute);font-weight:700;text-decoration:none}
 nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{background:var(--ink);color:#fff;min-height:46px}
-nav .gear{margin-left:auto;align-self:center;flex:none;width:38px;height:38px;margin-bottom:4px;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0}
-nav .gear:hover{background:#EAE7E0;color:var(--ink)}
-nav .gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tk-b{position:relative}
+.gear{position:absolute;right:12px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#B9B2A3;display:grid;place-items:center;cursor:pointer;padding:0}
+.gear:hover{background:#F1EFEA;color:var(--ink)}
+@media(max-width:760px){.gear{right:6px;top:6px;width:32px;height:32px}.gear svg{width:18px!important;height:18px!important}}
+.gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav small{font-size:12px;font-weight:800;background:var(--gold);color:var(--ink);border-radius:999px;padding:0 7px;line-height:18px}
-@media(max-width:760px){nav{margin-top:8px}nav .in{gap:4px;padding-top:6px;overflow:visible}nav a{flex:1 1 0;min-width:0;min-height:38px;padding:0 4px;font-size:14px;white-space:nowrap}nav a[aria-current=page]{min-height:42px}nav .gear{margin-left:auto;align-self:center;flex:none;width:38px;height:38px;margin-bottom:4px;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0}
-nav .gear:hover{background:#EAE7E0;color:var(--ink)}
-nav .gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){nav{margin-top:8px}nav .in{gap:4px;padding-top:6px;overflow:visible}nav a{flex:1 1 0;min-width:0;min-height:38px;padding:0 4px;font-size:14px;white-space:nowrap}nav a[aria-current=page]{min-height:42px}.tk-b{position:relative}
+.gear{position:absolute;right:12px;top:10px;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#B9B2A3;display:grid;place-items:center;cursor:pointer;padding:0}
+.gear:hover{background:#F1EFEA;color:var(--ink)}
+@media(max-width:760px){.gear{right:6px;top:6px;width:32px;height:32px}.gear svg{width:18px!important;height:18px!important}}
+.gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav small{font-size:11px;line-height:16px;padding:0 6px}#phase{display:none}}
 </style>
 <nav><div class="wrap in">
   <a href="#make" data-v="make">디자인 만들기</a>
   <a href="#vote" data-v="vote">투표하기 <small id="nCount" hidden></small></a>
   <a href="#admin" data-v="admin" id="navAdmin" hidden>관리자</a>
-  <button class="gear" id="admBtn" type="button" aria-label="관리자" title="관리자"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></nav>
 
 <style>
