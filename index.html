@@ -44,6 +44,9 @@ mark{color:inherit;padding:0 .14em;margin:0 .04em;border-radius:0;background:lin
 .bub::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--gold);border-bottom:0}
 .bub.vote{background:var(--red);color:#fff}.bub.vote::after{border-top-color:var(--red)}
 .bub.end{background:var(--ink);color:#fff}.bub.end::after{border-top-color:var(--ink)}
+.bub.urg{animation:flt 3.2s ease-in-out infinite,blk 1.1s steps(1) infinite}
+@keyframes blk{50%{filter:brightness(1.18) saturate(1.3);box-shadow:0 0 0 4px rgba(255,200,61,.45),0 4px 10px rgba(60,40,10,.15)}}
+.bub.vote.urg{animation:flt 3.2s ease-in-out infinite,blkr 1.1s steps(1) infinite}@keyframes blkr{50%{box-shadow:0 0 0 4px rgba(229,72,77,.35),0 4px 10px rgba(60,40,10,.15)}}
 @keyframes flt{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
 .due span{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:#A8A397}
 .due b{display:block;font-size:22px;line-height:1.3;font-weight:900}
@@ -193,6 +196,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
       <div class="vsides" role="group" aria-label="프린트 위치"><button id="tFront" aria-pressed="true" aria-label="앞면 프린트">앞</button><button id="tBack" aria-pressed="false" aria-label="뒷면 프린트">뒤</button></div>
       <button class="tb" id="upBtn" aria-label="이미지 올리기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>이미지</span></button>
       <button class="tb" id="txtBtn" aria-label="글자 추가"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>글자</span></button>
+      <button class="tb" id="undoBtn" aria-label="되돌리기" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>되돌리기</span></button>
       <button class="tb" id="delBtn" aria-label="선택한 것 삭제" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>삭제</span></button>
     </div>
   </div>
@@ -540,6 +544,11 @@ function sync(){
   $('bytes').textContent=usedBytes()+'/'+MAXB+' byte';
   const ni=L.filter(x=>x.t==='img').length,nt=L.filter(x=>x.t==='txt').length;$('bbInfo').textContent=ni+nt?(ni?'이미지 '+ni:'')+(ni&&nt?' · ':'')+(nt?'글자 '+nt:''):'디자인을 시작해 보세요';
 }
+const HIST=[];let lastMark=0;
+function snap(){return{L:L.map(l=>Object.assign({},l)),S}}
+let lastKey='';
+function mark(k){const now=Date.now();if(k&&k===lastKey&&now-lastMark<1000){lastMark=now;return}lastMark=now;lastKey=k||'';HIST.push(snap());if(HIST.length>60)HIST.shift();$('undoBtn').disabled=false}
+function undo(){const h=HIST.pop();if(!h){toast('더 되돌릴 게 없어요');return}L=h.L;S=h.S<L.length?h.S:-1;lastMark=0;lastKey='';$('undoBtn').disabled=!HIST.length;sync();render()}
 function setSide(s){
   side=s;
   $('tFront').setAttribute('aria-pressed',s==='front');$('tBack').setAttribute('aria-pressed',s==='back');
@@ -560,7 +569,7 @@ function load(file){
   r.onload=()=>{
     const im=new Image();
     im.onload=()=>{
-      let l=imgL();
+      mark();let l=imgL();
       if(!l){l={t:'img',mult:false,rot:0};L.unshift(l)}
       l.img=im;l.file=file.name;l.ar=(im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:1;
       fit(l,AREA[side],.85);S=L.indexOf(l);sync();render();toast(im.naturalWidth&&im.naturalWidth<2000?'이미지를 올렸어요. 가로 '+im.naturalWidth+'px이라 인쇄하면 흐릿할 수 있어요':'이미지를 올렸어요');
@@ -573,8 +582,10 @@ function load(file){
 function autoFit(l){const max=AREA[side].w*1.35;const g=geo(l);if(g.w>max)l.size=Math.max(10,Math.floor(l.size*max/g.w))}
 function loadFont(l){const f=FONTS.find(x=>x.f===l.font)||FONTS[0];if(document.fonts)document.fonts.load(f.w+' 40px "'+f.f+'"',l.text||'가A').then(()=>{autoFit(l);sync();render()}).catch(()=>{})}
 $('upBtn').addEventListener('click',()=>$('fileIn').click());
+$('undoBtn').addEventListener('click',undo);
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&location.hash!=='#vote'&&location.hash!=='#admin'){e.preventDefault();undo()}});
 $('fileIn').addEventListener('change',e=>{load(e.target.files[0]);e.target.value=''});
-$('txtBtn').addEventListener('click',()=>{
+$('txtBtn').addEventListener('click',()=>{mark();
   const def='텍스트';
   if(usedBytes()+bytes(def)>MAXB){toast('글자는 모두 합쳐 '+MAXB+'byte까지 넣을 수 있어요');return}
   const prev=L[S]&&L[S].t==='txt'?L[S]:null;
@@ -585,26 +596,26 @@ $('txtBtn').addEventListener('click',()=>{
   const t=$('txt');t.focus({preventScroll:true});t.select();
   openFold('txtCard');$('txtCard').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
-$('delBtn').addEventListener('click',()=>{const l=L[S];if(!l)return;L.splice(S,1);S=-1;sync();render();toast(l.t==='img'?'이미지를 지웠어요':'글자를 지웠어요')});
-$('cenBtn').addEventListener('click',()=>{const l=L[S];if(!l)return;const a=AREA[side];l.cx=a.x+a.w/2;l.cy=a.y+a.h/2;sync();render()});
-$('fitBtn').addEventListener('click',()=>{const l=L[S];if(!l)return;fit(l,AREA[side],l.t==='img'?1:.8);sync();render()});
-$('mult').addEventListener('change',e=>{const l=L[S];if(l)l.mult=e.target.checked;render()});
+$('delBtn').addEventListener('click',()=>{const l=L[S];if(!l)return;mark();L.splice(S,1);S=-1;sync();render();toast(l.t==='img'?'이미지를 지웠어요':'글자를 지웠어요')});
+$('cenBtn').addEventListener('click',()=>{const l=L[S];if(!l)return;mark();const a=AREA[side];l.cx=a.x+a.w/2;l.cy=a.y+a.h/2;sync();render()});
+$('fitBtn').addEventListener('click',()=>{const l=L[S];if(!l)return;mark();fit(l,AREA[side],l.t==='img'?1:.8);sync();render()});
+$('mult').addEventListener('change',e=>{const l=L[S];mark();if(l)l.mult=e.target.checked;render()});
 for(const [id,k] of [['sz','w'],['px','cx'],['py','cy'],['rt','rot']]){
-  $(id).addEventListener('input',e=>{const l=L[S];if(!l)return;const v=+e.target.value;if(k==='w')l[l.t==='img'?'w':'size']=v;else l[k]=v;sync();render()});
+  $(id).addEventListener('input',e=>{const l=L[S];if(!l)return;mark('sl'+id+S);const v=+e.target.value;if(k==='w')l[l.t==='img'?'w':'size']=v;else l[k]=v;sync();render()});
 }
-$('txt').addEventListener('input',e=>{
+$('txt').addEventListener('input',e=>{mark('txt'+S);
   const l=L[S];if(!l||l.t!=='txt')return;
   let v=e.target.value.replace(/\n/g,' ');const room=MAXB-usedBytes(l);
   if(bytes(v)>room){let out='';for(const ch of v){if(bytes(out+ch)>room)break;out+=ch}v=out;e.target.value=v;toast('글자는 모두 합쳐 '+MAXB+'byte까지 넣을 수 있어요')}
   l.text=v;autoFit(l);sync();render();loadFont(l);
 });
-$('font').addEventListener('change',e=>{const l=L[S];if(!l||l.t!=='txt')return;l.font=e.target.value;render();loadFont(l)});
+$('font').addEventListener('change',e=>{const l=L[S];if(!l||l.t!=='txt')return;mark();l.font=e.target.value;render();loadFont(l)});
 const FX=[['fSw','sw','px'],['fSh','sh','px'],['fArc','arc','°'],['fLs','ls','px']];
-for(const [id,k] of FX)$(id).addEventListener('input',e=>{const l=L[S];if(!l||l.t!=='txt')return;l[k]=+e.target.value;if(k==='ls'||k==='arc')autoFit(l);sync();render()});
-$('sc').addEventListener('input',e=>{const l=L[S];if(!l||l.t!=='txt')return;l.sc=e.target.value;if(!l.sw){l.sw=3}sync();render()});
-$('shc').addEventListener('input',e=>{const l=L[S];if(!l||l.t!=='txt')return;l.shc=e.target.value;if(!l.sh){l.sh=4}sync();render()});
-$('fxReset').addEventListener('click',()=>{const l=L[S];if(!l||l.t!=='txt')return;Object.assign(l,{sw:0,sh:0,arc:0,ls:0});sync();render()});
-function setColor(c){const l=L[S];if(!l||l.t!=='txt')return;l.color=c;$('col').value=c;markSw(c);render()}
+for(const [id,k] of FX)$(id).addEventListener('input',e=>{const l=L[S];if(!l||l.t!=='txt')return;mark('fx'+id+S);l[k]=+e.target.value;if(k==='ls'||k==='arc')autoFit(l);sync();render()});
+$('sc').addEventListener('input',e=>{const l=L[S];if(!l||l.t!=='txt')return;mark('sc'+S);l.sc=e.target.value;if(!l.sw){l.sw=3}sync();render()});
+$('shc').addEventListener('input',e=>{const l=L[S];if(!l||l.t!=='txt')return;mark('shc'+S);l.shc=e.target.value;if(!l.sh){l.sh=4}sync();render()});
+$('fxReset').addEventListener('click',()=>{const l=L[S];if(!l||l.t!=='txt')return;mark();Object.assign(l,{sw:0,sh:0,arc:0,ls:0});sync();render()});
+function setColor(c){const l=L[S];if(!l||l.t!=='txt')return;mark('col'+S);l.color=c;$('col').value=c;markSw(c);render()}
 function markSw(c){for(const b of document.querySelectorAll('.sw'))b.setAttribute('aria-pressed',b.dataset.c.toLowerCase()===String(c).toLowerCase())}
 $('col').addEventListener('input',e=>setColor(e.target.value));
 $('sws').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)setColor(b.dataset.c)});
@@ -630,7 +641,7 @@ cv.addEventListener('pointerdown',e=>{
   if(!L.length)return;
   const p=pt(e),r=hit(p);
   if(!r){S=-1;sync();render();return}
-  S=r.i;const l=L[S];
+  S=r.i;const l=L[S];mark();
   drag=r.h==='r'?{m:'r',r0:Math.max(1,Math.hypot(p.x-l.cx,p.y-l.cy)),v0:l.t==='img'?l.w:l.size}:{m:'d',x0:p.x,y0:p.y,cx:l.cx,cy:l.cy};
   cv.setPointerCapture(e.pointerId);sync();render();
 });
@@ -650,7 +661,7 @@ cv.addEventListener('keydown',e=>{
   const l=L[S];if(!l)return;
   if((e.key==='Delete'||e.key==='Backspace')&&document.activeElement===cv){e.preventDefault();$('delBtn').click();return}
   const st=e.shiftKey?10:2,m={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
-  if(!m)return;e.preventDefault();l.cx=clamp(l.cx+m[0],0,W);l.cy=clamp(l.cy+m[1],0,H);sync();render();
+  if(!m)return;e.preventDefault();mark('key'+S);l.cx=clamp(l.cx+m[0],0,W);l.cy=clamp(l.cy+m[1],0,H);sync();render();
 });
 
 /* ---------- 이름·저장 ---------- */
@@ -784,7 +795,10 @@ function head(){
   $('dueS').classList.toggle('now',ph==='submit');$('dueV').classList.toggle('now',ph==='vote');
   let b=$('bub');if(!b){b=document.createElement('span');b.id='bub';b.setAttribute('role','status')}
   b.className='bub'+(ph==='vote'?' vote':ph==='closed'?' end':'');
-  b.textContent={submit:'지금은 응모 기간이에요',vote:'지금은 투표 기간이에요',closed:'공모가 모두 끝났어요'}[ph];
+  const dd=ph==='submit'?dday(SUBMIT_END):ph==='vote'?dday(VOTE_END):'',dn=dd==='오늘 마감'?0:/^D-\d+$/.test(dd)?+dd.slice(2):99,urg=dn<=3;
+  const kind=ph==='submit'?'응모':'투표';
+  b.textContent=ph==='closed'?'공모가 모두 끝났어요':urg?(dn===0?'오늘 '+kind+' 마감!':kind+' 마감 D-'+dn+'!'):'지금은 '+kind+' 기간이에요';
+  b.classList.toggle('urg',ph!=='closed'&&urg);
   (ph==='submit'?$('dueS'):$('dueV')).appendChild(b);
 }
 
