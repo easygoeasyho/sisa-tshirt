@@ -169,6 +169,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 .preview span{font-size:13px;color:var(--mute);font-weight:700}
 .off-ctl{opacity:.45;pointer-events:none}
 .small{font-size:13px;color:var(--mute);margin:8px 0 0}
+.admv{background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:10px;padding:8px 12px;margin:0 0 14px}
 .nlist{list-style:none;counter-reset:n;background:#FFF1CC;color:#4A3B12;border-radius:12px;padding:10px 14px;margin:10px 0 0;font-size:13.5px;line-height:1.55;display:grid;gap:3px}
 .nlist li{counter-increment:n;display:grid;grid-template-columns:1.4em minmax(0,1fr)}
 .nlist li:nth-child(1)::before{content:'①'}.nlist li:nth-child(2)::before{content:'②'}.nlist li:nth-child(3)::before{content:'③'}
@@ -830,6 +831,7 @@ function voteUI(){
   if(!live)m=loaded?'':'<div class="empty"><b>불러오는 중…</b>잠시만 기다려 주세요.</div>';
   else if(ph==='submit'&&!isAdmin)m='<div class="empty"><b>지금까지 '+n+'개 작품이 응모됐어요</b>응모 마감(1월 22일) 다음 날, 모든 작품이 한꺼번에 공개돼요.</div>';
   else if(!n)m='<div class="empty"><b>아직 응모작이 없어요</b>첫 번째 응모작을 기다리고 있어요.</div>';
+  if(live&&ph==='submit'&&isAdmin&&n)m='<p class="admv">관리자 미리보기 · 응모 기간이라 일반 직원에게는 이 작품들이 보이지 않아요 (지금까지 '+n+'개 응모)</p>';
   msg.innerHTML=m;
   const grid=$('vGrid'),show=live&&(ph!=='submit'||isAdmin);
   grid.hidden=!show;document.querySelector('.flt').hidden=!show;if(!show)return;
