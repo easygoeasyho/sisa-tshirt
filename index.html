@@ -40,7 +40,7 @@ mark{color:inherit;padding:0 .14em;margin:0 .04em;border-radius:0;background:lin
 .due{border-radius:16px;padding:12px 16px;text-align:center;min-width:132px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .due.now{background:var(--hl)}
 .due{position:relative}
-.bub{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;background:var(--hl);color:#6A5520;font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(60,40,10,.15);animation:flt 3.2s ease-in-out infinite;z-index:3;pointer-events:none}
+.bub{position:absolute;left:50%;bottom:calc(100% - 12px);transform:translateX(-50%);white-space:nowrap;background:var(--hl);color:#6A5520;font-size:13px;font-weight:800;padding:6px 14px;border-radius:999px;box-shadow:0 4px 10px rgba(60,40,10,.15);animation:flt 3.2s ease-in-out infinite;z-index:3;pointer-events:none}
 .bub::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--hl);border-bottom:0}
 .bub.vote{background:var(--red);color:#fff}.bub.vote::after{border-top-color:var(--red)}
 .bub.end{background:var(--ink);color:#fff}.bub.end::after{border-top-color:var(--ink)}
@@ -74,13 +74,20 @@ nav .in{display:flex;gap:4px;overflow-x:auto;padding-top:8px;align-items:flex-en
 nav a{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 22px;border-radius:12px 12px 0 0;background:#E4DFD4;color:var(--mute);font-weight:700;text-decoration:none}
 nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{background:var(--ink);color:#fff;min-height:46px}
+nav .gear{margin-left:auto;align-self:center;flex:none;width:38px;height:38px;margin-bottom:4px;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0}
+nav .gear:hover{background:#EAE7E0;color:var(--ink)}
+nav .gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav small{font-size:12px;font-weight:800;background:var(--gold);color:var(--ink);border-radius:999px;padding:0 7px;line-height:18px}
-@media(max-width:760px){nav{margin-top:8px}nav .in{gap:4px;padding-top:6px;overflow:visible}nav a{flex:1 1 0;min-width:0;min-height:38px;padding:0 4px;font-size:14px;white-space:nowrap}nav a[aria-current=page]{min-height:42px}nav small{font-size:11px;line-height:16px;padding:0 6px}#phase{display:none}}
+@media(max-width:760px){nav{margin-top:8px}nav .in{gap:4px;padding-top:6px;overflow:visible}nav a{flex:1 1 0;min-width:0;min-height:38px;padding:0 4px;font-size:14px;white-space:nowrap}nav a[aria-current=page]{min-height:42px}nav .gear{margin-left:auto;align-self:center;flex:none;width:38px;height:38px;margin-bottom:4px;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;padding:0}
+nav .gear:hover{background:#EAE7E0;color:var(--ink)}
+nav .gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav small{font-size:11px;line-height:16px;padding:0 6px}#phase{display:none}}
 </style>
 <nav><div class="wrap in">
   <a href="#make" data-v="make">디자인 만들기</a>
   <a href="#vote" data-v="vote">투표하기 <small id="nCount" hidden></small></a>
   <a href="#admin" data-v="admin" id="navAdmin" hidden>관리자</a>
+  <button class="gear" id="admBtn" type="button" aria-label="관리자" title="관리자"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></nav>
 
 <style>
@@ -328,8 +335,6 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 </main>
 
 <style>
-footer{background:#EAE7E0;margin-top:20px}
-footer .in{padding-top:10px;padding-bottom:14px;color:var(--mute);font-size:14px;text-align:right}
 .lnk{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;padding:6px;min-height:32px}
 
 .fh{all:unset;display:flex;align-items:center;gap:8px;width:100%;cursor:default;box-sizing:border-box}
@@ -346,7 +351,7 @@ footer .in{padding-top:10px;padding-bottom:14px;color:var(--mute);font-size:14px
  .bbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:10px;box-shadow:0 -4px 14px rgba(60,40,10,.08)}
  .bbar span{flex:1;font-size:13px;color:var(--mute);font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .bbar .btn{min-height:44px;padding:0 18px;flex:none}
- body.mk footer{padding-bottom:76px}
+ body.mk main{padding-bottom:76px}
  body.mk #toast{bottom:84px}
  #subBtn{display:none}
 }
@@ -388,7 +393,6 @@ footer .in{padding-top:10px;padding-bottom:14px;color:var(--mute);font-size:14px
 .modal p{margin:0 0 12px;color:var(--mute);font-size:14px}
 .modal img{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
 </style>
-<footer><div class="wrap in"><button class="lnk" id="admBtn">관리자</button></div></footer>
 <div class="modal" id="pinM" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="box" style="max-width:380px"><h3 id="pT">관리자 PIN 입력</h3><form id="pinF"><label class="fld"><span>PIN 번호</span><input id="pinIn" inputmode="numeric" autocomplete="off" maxlength="12"></label><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="pinX">닫기</button><button class="btn main">확인</button></div></form></div></div>
 
 <div class="bbar" id="bbar"><span id="bbInfo">디자인을 시작해 보세요</span><button class="btn main" id="bbSub" type="button">응모작 제출</button></div>
