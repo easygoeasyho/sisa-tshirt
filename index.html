@@ -317,7 +317,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
 </style>
 <section id="admin" class="wrap view" data-view="admin" hidden>
-  <div class="vhead"><div><h2>관리자</h2><p>이 화면은 관리자에게만 보여요. 응모자 이름도 여기서만 볼 수 있어요.</p></div></div>
+  <div class="vhead"><div><h2>관리자</h2><p>이 화면은 관리자에게만 보여요. 응모자 이름도 여기서만 볼 수 있어요.</p></div><button class="btn" id="admOut" type="button">관리자 로그아웃</button></div>
   <div class="adm">
     <div class="card">
       <h2>진행 단계</h2>
@@ -986,6 +986,11 @@ function route(){
 window.addEventListener('hashchange',route);
 function refresh(){head();makeUI();voteUI();shUI();adminUI()}
 
+$('admOut').addEventListener('click',async()=>{
+  try{await db.doc('admins/'+uid).delete()}catch(e){toast('로그아웃하지 못했어요. 다시 시도해 주세요');return}
+  isAdmin=isOwner=false;if(infoOff){infoOff();infoOff=null}infos=new Map();
+  location.hash='#make';refresh();route();toast('관리자에서 로그아웃했어요');
+});
 function enterAdmin(){
   isAdmin=isOwner=true;
   if(!infoOff)infoOff=db.collection('info').onSnapshot(s=>{infos=new Map(s.docs.map(x=>[x.id,x.data()]));adminUI()},()=>{});
