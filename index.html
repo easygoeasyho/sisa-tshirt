@@ -361,6 +361,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
  body.mk #toast{bottom:84px}
  #subBtn{display:none}
 }
+.rep{max-width:420px}.rep-g{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}.rep-g figure{margin:0;text-align:center}.rep-g img{width:100%!important;aspect-ratio:596/568;object-fit:contain;background:var(--stage);border-radius:12px!important;border:0!important}.rep-g figcaption{font-size:12px;font-weight:700;color:var(--mute);margin-top:4px}.rep-g span{font-size:20px;font-weight:900}
 .pass{width:min(360px,100%);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.3);animation:pin .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes pin{0%{transform:translateY(30px) scale(.9);opacity:0}}
 .ps-h{display:flex;justify-content:space-between;background:#1E1E1C;color:#FFD84D;font-size:10.5px;font-weight:800;letter-spacing:2px;padding:8px 18px}
@@ -388,7 +389,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 .sh-act{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
 .sh-act .btn{min-height:50px;font-size:16px}
 .sh-prev,.sh-next{font-size:24px!important;padding:0}
-.sh-vote{background:var(--red);color:#fff;font-weight:800}.sh-vote.on{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}.sh-vote:disabled{opacity:.5}
+.sh-vote{background:var(--red);color:#fff;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px!important;font-size:clamp(13px,3.9vw,16px)!important}.sh-vote.on{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}.sh-vote:disabled{opacity:.5}
 .sh-x{position:absolute;right:12px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:#EAE7E0;font-size:15px;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center;z-index:20}
 #toast.on{opacity:1}
@@ -402,6 +403,12 @@ input[type=range]{width:100%;accent-color:var(--ink);height:24px;margin:0}
 <div class="modal" id="pinM" role="dialog" aria-modal="true" aria-labelledby="pT"><div class="box" style="max-width:380px"><h3 id="pT">관리자 PIN 입력</h3><form id="pinF"><label class="fld"><span>PIN 번호</span><input id="pinIn" inputmode="numeric" autocomplete="off" maxlength="12"></label><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="pinX">닫기</button><button class="btn main">확인</button></div></form></div></div>
 
 <div class="bbar" id="bbar"><span id="bbInfo">디자인을 시작해 보세요</span><button class="btn main" id="bbSub" type="button">응모작 제출</button></div>
+<div class="modal" id="repM" role="dialog" aria-modal="true" aria-labelledby="rT"><div class="box rep">
+  <h3 id="rT">응모작을 새 디자인으로 바꿀까요?</h3>
+  <p class="small" style="margin:0 0 12px">1인 1작품이라 기존 응모작은 사라지고 새 디자인으로 바뀌어요.</p>
+  <div class="rep-g"><figure><img id="rOld" alt="기존 응모작"><figcaption>기존</figcaption></figure><span aria-hidden="true">→</span><figure><img id="rNew" alt="새 디자인"><figcaption>새 디자인</figcaption></figure></div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="rNo" type="button">취소</button><button class="btn main" id="rYes" type="button">바꾸기</button></div>
+</div></div>
 <div class="modal" id="passM" role="dialog" aria-modal="true" aria-labelledby="pT2"><div class="pass">
   <div class="ps-h"><span>ENTRY PASS</span><span>SISA AIR · 50TH</span></div>
   <div class="ps-b"><p class="ps-k">응모 완료</p><h3 id="pT2"></h3>
@@ -733,6 +740,9 @@ function showPass(dept,who,ttl){
   const e=entries.get(uid);$('pImg').src=e&&okImg(e.img)?e.img:entryImage();
   $('passM').classList.add('on');$('pClose').focus();
 }
+$('rNo').addEventListener('click',()=>$('repM').classList.remove('on'));
+$('rYes').addEventListener('click',()=>{$('repM').classList.remove('on');repOk=true;$('subBtn').click()});
+$('repM').addEventListener('click',e=>{if(e.target.id==='repM')$('repM').classList.remove('on')});
 $('pClose').addEventListener('click',()=>$('passM').classList.remove('on'));
 $('passM').addEventListener('click',e=>{if(e.target.id==='passM')$('passM').classList.remove('on')});
 function openFold(id){const f=$(id);f.classList.add('open');f.querySelector('.fh').setAttribute('aria-expanded','true')}
@@ -779,7 +789,7 @@ function head(){
 }
 
 /* 제출 */
-let confirmUntil=0;
+let confirmUntil=0,repOk=false;
 function setSub(t,dis){$('subBtn').textContent=t;$('subBtn').disabled=!!dis;$('bbSub').disabled=!!dis}
 $('bbSub').addEventListener('click',()=>$('subBtn').click());
 function makeUI(){
@@ -795,8 +805,8 @@ $('subBtn').addEventListener('click',async()=>{
   if(!live||!uid){toast('연결 중이에요. 잠시 후 다시 눌러 주세요');return}
   if(phase()!=='submit'&&!isAdmin){toast('응모 기간이 끝났어요');return}
   if(!ready())return;
-  if(entries.has(uid)&&Date.now()>confirmUntil){confirmUntil=Date.now()+5000;setSub('한 번 더 누르면 기존 응모작이 바뀌어요');$('bbSub').textContent='한 번 더 누르면 교체';toast('한 번 더 누르면 기존 응모작이 바뀌어요');setTimeout(makeUI,5000);return}
-  confirmUntil=0;
+  if(entries.has(uid)&&!repOk){const o=entries.get(uid);$('rOld').src=okImg(o.img)?o.img:'';$('rNew').src=entryImage();$('repM').classList.add('on');$('rYes').focus();return}
+  repOk=false;
   const [dept,who,ttl]=fields.map(id=>$(id).value.trim());
   setSub('제출하는 중…',true);$('bbSub').textContent='제출하는 중…';
   try{
@@ -877,7 +887,7 @@ function shUI(){
   const rb=$('shRk');rb.hidden=!(cnt>0&&rk<=3&&vOrder==='pop');rb.textContent=rk+'위';rb.className='rkb m'+rk;
   $('shIw').classList.toggle('picked',on);
   const v=$('shVote');v.classList.toggle('on',on);v.disabled=ph!=='vote';
-  v.textContent=ph==='vote'?(on?'♥ 투표 취소':'♥ 투표하기'):ph==='closed'?'투표가 끝났어요':'♥ 1월 23일부터 투표할 수 있어요';
+  v.textContent=ph==='vote'?(on?'♥ 투표 취소':'♥ 투표하기'):ph==='closed'?'투표가 끝났어요':'♥ 1/23부터 투표할 수 있어요';
   const i=lastIds.indexOf(shId);$('shPrev').disabled=i<=0;$('shNext').disabled=i<0||i>=lastIds.length-1;
 }
 function shMove(d){const i=lastIds.indexOf(shId),n=lastIds[i+d];if(n){shId=n;shUI()}}
